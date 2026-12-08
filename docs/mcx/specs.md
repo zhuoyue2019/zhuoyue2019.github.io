@@ -1,4 +1,4 @@
-> 版本：v1.3 ｜ 更新：2026-10-28 ｜ 数据基线：MCX 基线 v0.2（2026-10-16，2026-10-28 补同步）；基线口径已升至 Rel-20（2026-10-23 用户拍板）：已发布 Rel-20 的 14 条采用 Rel-20 版本，其余保留 Rel-19 最新；TS 22.280 Rel-21 v21.0.0 仅跟踪、不纳入基线
+> 版本：v1.4 ｜ 更新：2026-11-08 ｜ 数据基线：MCX 基线 v0.2（2026-10-16，2026-11-08 修正）；基线口径已升至 Rel-20（2026-10-23 用户拍板）：已发布 Rel-20 的 15 条采用 Rel-20 版本，其余保留 Rel-19 最新；TS 22.280 Rel-21 v21.0.0 仅跟踪、不纳入基线
 
 # 关键规范清单
 
@@ -20,13 +20,13 @@
 | **TS 23.289** | Mission Critical Services over the 5G System (5GS)（MCX over 5GS架构） | Stage 2 | Rel-20 | v20.3.0 | MCX over 5GS，5G-R/FRMCS场景的关键架构；2026-10-28 同步（10-23 检查漏了 Rel-20 版） |
 | **TR 23.790** | Study on application architecture for the Future Railway Mobile Communication System (FRMCS); Stage 2（未来铁路移动通信系统应用架构研究） | Stage 2 | Rel-15 | v15.0.0 | 未来铁路移动通信系统应用架构研究（2018-01-06发布，无后续更新，为最终版；2026-10-23待核关闭；标题于2026-10-28补全 application architecture） |
 | **TS 24.379** | Mission Critical Push To Talk (MCPTT) call control; Protocol specification（MCPTT呼叫控制协议） | Stage 3 | Rel-20 | v20.1.0 | MCPTT呼叫控制协议 |
-| **TS 24.380** | Mission Critical Push To Talk (MCPTT) media plane control; Protocol specification（MCPTT媒体面控制协议） | Stage 3 | Rel-19 | v19.1.0 | MCPTT媒体面控制协议 |
-| **TS 24.481** | Mission Critical Services (MCS) group management; Protocol specification（组管理协议） | Stage 3 | Rel-19 | v19.1.0 | 组管理协议 |
+| **TS 24.380** | Mission Critical Push To Talk (MCPTT) media plane control; Protocol specification（MCPTT媒体面控制协议） | Stage 3 | Rel-20 | v20.1.0 | MCPTT媒体面控制协议；2026-11-08 修正（10-28 漏检，Rel-19 最高 v19.3.0） |
+| **TS 24.481** | Mission Critical Services (MCS) group management; Protocol specification（组管理协议） | Stage 3 | Rel-19 | v19.3.0 | 组管理协议；2026-11-08 修正（10-28 漏检） |
 | **TS 24.482** | Mission Critical Services (MCS) identity management; Protocol specification（身份管理协议） | Stage 3 | Rel-19 | v19.1.0 | 身份管理协议 |
 | **TS 24.483** | Mission Critical Services (MCS) Management Object (MO); Protocol specification（管理对象协议） | Stage 3 | Rel-20 | v20.1.0 | 管理对象协议 |
 | **TS 24.484** | Mission Critical Services (MCS) configuration management; Protocol specification（配置管理协议） | Stage 3 | Rel-20 | v20.1.0 | 配置管理协议 |
 | **TS 24.281** | Mission Critical Video (MCVideo) signalling control; Protocol specification（MCVideo信令控制协议） | Stage 3 | Rel-20 | v20.1.0 | MCVideo信令控制协议 |
-| **TS 24.581** | Mission Critical Video (MCVideo) media plane control; Protocol specification（MCVideo媒体面控制协议） | Stage 3 | Rel-19 | v19.2.0 | MCVideo媒体面控制协议 |
+| **TS 24.581** | Mission Critical Video (MCVideo) media plane control; Protocol specification（MCVideo媒体面控制协议） | Stage 3 | Rel-19 | v19.3.0 | MCVideo媒体面控制协议；2026-11-08 纠正（原 v19.2.0 有误） |
 | **TS 24.282** | Mission Critical Data (MCData) signalling control; Protocol specification（MCData信令控制协议） | Stage 3 | Rel-20 | v20.1.0 | MCData信令控制协议 |
 | **TS 24.582** | Mission Critical Data (MCData) media plane control; Protocol specification（MCData媒体面控制协议） | Stage 3 | Rel-19 | v19.0.0 | MCData媒体面控制协议 |
 | **TR 24.980** | Minimum requirements for support of Mission Critical Push To Talk (MCPTT) over the Gm reference point（Gm参考点上支持MCPTT的最低要求） | Stage 3 | Rel-16 | v16.0.0 | Gm 参考点 MCPTT 最低要求 profile（唯一版本，2026-10-23确认为最终版；标题于2026-10-28订正，旧标题“MCX使能器与增强研究”为误） |
@@ -64,6 +64,7 @@
     版本号以 3GPP 官网公布为准，本清单定期跟踪更新；"待核"表示暂无公开可查的权威版本，持续核查中。
 
 ### 更新日志
+- **v1.4（2026-11-08，2026-12-08 随跟踪更新发布）**：修正 3 条漏检/有误的基线——24.380→Rel-20 v20.1.0（2026-09-22）、24.481→v19.3.0（2026-06-29）、24.581→v19.3.0（2026-09-22）；Rel-20 口径由 14 条扩至 15 条；三者新版发布日期均早于 2026-10-28，11 天间隔内全站无新版本。
 - **v1.3（2026-10-28）**：补同步 4 条漏检的 Rel-20 升级——22.179→v20.0.0、23.282→v20.3.1、23.283→v20.1.0、23.289→v20.3.0（10-23 检查漏检，Stage 2 批 ELI5 取数时发现）；Rel-20 口径由 10 条扩至 14 条；其余 Rel-19 规格经全量复核无 Rel-20 版（22.289、24.581、24.582）。
 - **v1.2（2026-10-23）**：基线口径升至 Rel-20（用户拍板）——10 条采用 Rel-20：22.280→v20.2.0、23.280→v20.5.1、23.281→v20.5.1、23.379→v20.4.0、24.379/24.281/24.282/24.483/24.484/33.180→v20.1.0；其余保留 Rel-19 最新；TS 22.280 Rel-21 v21.0.0 仅跟踪。本版含 v1.1 全部内容，一并发布上线。
 - **v1.1（2026-10-23，未单独发布）**：首次定期检查更新——Rel-19 6 条升级（23.379→v19.11.0、24.379→v19.8.0、24.281→v19.7.0、24.282→v19.8.0、24.484→v19.6.0、33.180→v19.5.0）+ 23.280 编辑性 v19.10.1；TR 22.819 纠正为 Rel-16 v16.2.0、TR 23.790 确认为 Rel-15 v15.0.0（最终版）。
