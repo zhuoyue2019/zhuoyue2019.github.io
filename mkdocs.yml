@@ -46,6 +46,7 @@ nav:
       - 3GPP vs 中国对照: mcx/comparison.md
       - 应急通信视角: mcx/emergency.md
       - 跟踪动态: mcx/tracking.md
+      - OpenMCS 实测: mcx/openmcs-lab.md
       - 标准深入理解:
         - 总览: mcx/deep-dive/index.md
         - TS 22.280 MCCoRe 通用需求: mcx/deep-dive/22280.md
