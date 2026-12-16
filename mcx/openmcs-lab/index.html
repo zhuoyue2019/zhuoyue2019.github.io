@@ -2900,12 +2900,12 @@
 <h1 id="openmcs-r19-mcx">OpenMCS 实测：开源 R19 MCX 服务端真能跑吗？<a class="headerlink" href="#openmcs-r19-mcx" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p>一句话导读：在一台 4 核/16GB 的 amd64 Codespaces 上，OpenMCS 的冒烟场景全部通过。视频紧急呼叫首次因抓包为空被判 FAIL，原因是抓包镜像缺失；补齐后重跑，26 项检查全部通过。
-版本：v1.1 ｜ 更新：2026-12-16（更正抓包为空的原因，见“更正与重跑”） ｜ 实测环境：GitHub Codespaces 4 核/16GB</p>
+版本：v1.2 ｜ 更新：2026-12-16（更正抓包原因；厘清场景计数与 outbound flow 的考察对象） ｜ 实测环境：GitHub Codespaces 4 核/16GB</p>
 </blockquote>
 <h2 id="_1">结论先行<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>能跑，但“能跑”的边界必须说清楚。</p>
 <p>这里的“能跑”，指的是在指定架构和官方预置镜像的前提下，容器能够启动、客户端能够完成授权、选定场景能够执行并给出结果；它回答的是“这套开源栈在当前机器上有没有形成可观察的运行闭环”。而“可交付”还要回答互通、性能、运维、许可、支持等一整套问题，一次冒烟实测回答不了这些。</p>
-<p>在 amd64 环境、使用官方预置镜像 openmcx/*:1.0.0 的前提下，<code>--select smoke</code> 展开的 5 个场景全部通过，<code>--select smoke-mcdata</code> 的 2 个场景也全部通过。mcvideo-emergency 首次运行时 23 项功能检查全过，但工具最终判定为 FAIL，因为抓包文件是 0 字节。这一条首次结果按 FAIL 记录，不折算成通过。2026-12-16 补齐抓包镜像后重跑，26 项检查（含 3 项 SIP 报文检查）全部通过，详见“更正与重跑”。</p>
+<p>在 amd64 环境、使用官方预置镜像 openmcx/*:1.0.0 的前提下，<code>--select smoke</code> 展开的 5 个场景全部通过。这 5 个来自 3 个 lab（<code>smoke</code>、<code>smoke-mcdata</code>、<code>smoke-mcvideo</code>），其中 <code>smoke</code> 标签本身就包含 smoke-mcdata 的两个场景，<code>--select smoke-mcdata</code> 单独跑出的 2 个场景是这 5 个的子集，不是额外的 7 个。mcvideo-emergency 首次运行时 23 项功能检查全过，但工具最终判定为 FAIL，因为抓包文件是 0 字节。这一条首次结果按 FAIL 记录，不折算成通过。2026-12-16 补齐抓包镜像后重跑，26 项检查（含 3 项 SIP 报文检查）全部通过，详见“更正与重跑”。</p>
 <p>同时，这不代表它可以上生产：它没有做互通认证，是单系统版本，时延和 MOS 都没有测过。许可证是 AGPL-3.0，对收费产品或单位部署而言是一条红线。我的定位判断是——它是一个合格的规范验证台和内容素材来源，不是一套可交付的 MCX 平台。</p>
 <h2 id="openmcs">OpenMCS 是什么<a class="headerlink" href="#openmcs" title="Permanent link">&para;</a></h2>
 <p>仓库是 openMCS/openmcs-server，2026-10-03 建仓，采用 AGPL-3.0 许可证。2026-12-13 查询时为 15 星、301 次提交。</p>
@@ -2961,7 +2961,7 @@
 </tr>
 </tbody>
 </table>
-<p>smoke-mcdata 的两个场景是 MCData SDS 与 outbound flow。mcvideo-emergency 的 23 项功能检查覆盖紧急 INVITE、紧急告警、优先级抢占、紧急组呼建立与拆除等。</p>
+<p>smoke-mcdata 的两个场景是 MCData SDS 与 outbound flow；后者主要验证 SIP 层：UE 只开一条到 SIP 核心的连接、没有监听端口时，核心仍能通过这条连接送达 NOTIFY 与 INVITE（RFC 5626），它引用的 TS 24.379 条款只描述经这条连接传送的请求本身。mcvideo-emergency 的 23 项功能检查覆盖紧急 INVITE、紧急告警、优先级抢占、紧急组呼建立与拆除等。</p>
 <p>这张表要分两层读：场景选择项看 passed/failed，mcvideo-emergency 看功能检查与工具汇总判定。首次运行里 23 项功能检查全过，说明紧急呼叫相关流程在功能层面被走到；抓包 0 字节，说明没有可用的报文证据，工具判 FAIL 是对证据缺失的正确反应。重跑结果见下一节。</p>
 <h2 id="2026-12-16">更正与重跑（2026-12-16）<a class="headerlink" href="#2026-12-16" title="Permanent link">&para;</a></h2>
 <p>首版把 mcvideo-emergency 的 FAIL 解释为“抓包在 Codespaces 环境里全为空”，并建议“换环境或改用 debug TCP 日志”。这个解释不对，现更正如下。</p>
