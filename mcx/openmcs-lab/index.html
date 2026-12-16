@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -300,7 +300,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../free-api/config/" class="md-tabs__link">
+        <a href="../../free-api/config.md" class="md-tabs__link">
           
   
   
@@ -1273,6 +1273,17 @@
     <span class="md-ellipsis">
       
         结果
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-12-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        更正与重跑（2026-12-16）
       
     </span>
   </a>
@@ -2678,7 +2689,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../free-api/config/" class="md-nav__link">
+      <a href="../../free-api/config.md" class="md-nav__link">
         
   
   
@@ -2815,6 +2826,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#2026-12-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        更正与重跑（2026-12-16）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2877,13 +2899,13 @@
 
 <h1 id="openmcs-r19-mcx">OpenMCS 实测：开源 R19 MCX 服务端真能跑吗？<a class="headerlink" href="#openmcs-r19-mcx" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p>一句话导读：在一台 4 核/16GB 的 amd64 Codespaces 上，OpenMCS 的冒烟场景全部通过，但视频紧急呼叫因抓包为空被判 FAIL。
-版本：v1.0 ｜ 更新：2026-12-13 ｜ 实测环境：GitHub Codespaces 4 核/16GB</p>
+<p>一句话导读：在一台 4 核/16GB 的 amd64 Codespaces 上，OpenMCS 的冒烟场景全部通过。视频紧急呼叫首次因抓包为空被判 FAIL，原因是抓包镜像缺失；补齐后重跑，26 项检查全部通过。
+版本：v1.1 ｜ 更新：2026-12-16（更正抓包为空的原因，见“更正与重跑”） ｜ 实测环境：GitHub Codespaces 4 核/16GB</p>
 </blockquote>
 <h2 id="_1">结论先行<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>能跑，但“能跑”的边界必须说清楚。</p>
 <p>这里的“能跑”，指的是在指定架构和官方预置镜像的前提下，容器能够启动、客户端能够完成授权、选定场景能够执行并给出结果；它回答的是“这套开源栈在当前机器上有没有形成可观察的运行闭环”。而“可交付”还要回答互通、性能、运维、许可、支持等一整套问题，一次冒烟实测回答不了这些。</p>
-<p>在 amd64 环境、使用官方预置镜像 openmcx/*:1.0.0 的前提下，<code>--select smoke</code> 展开的 5 个场景全部通过，<code>--select smoke-mcdata</code> 的 2 个场景也全部通过。mcvideo-emergency 的 23 项功能检查同样全过，但工具最终判定为 FAIL，原因是抓包文件在 Codespaces 里是 0 字节。这一条按 FAIL 记录，不折算成通过，也不写成“基本通过”。</p>
+<p>在 amd64 环境、使用官方预置镜像 openmcx/*:1.0.0 的前提下，<code>--select smoke</code> 展开的 5 个场景全部通过，<code>--select smoke-mcdata</code> 的 2 个场景也全部通过。mcvideo-emergency 首次运行时 23 项功能检查全过，但工具最终判定为 FAIL，因为抓包文件是 0 字节。这一条首次结果按 FAIL 记录，不折算成通过。2026-12-16 补齐抓包镜像后重跑，26 项检查（含 3 项 SIP 报文检查）全部通过，详见“更正与重跑”。</p>
 <p>同时，这不代表它可以上生产：它没有做互通认证，是单系统版本，时延和 MOS 都没有测过。许可证是 AGPL-3.0，对收费产品或单位部署而言是一条红线。我的定位判断是——它是一个合格的规范验证台和内容素材来源，不是一套可交付的 MCX 平台。</p>
 <h2 id="openmcs">OpenMCS 是什么<a class="headerlink" href="#openmcs" title="Permanent link">&para;</a></h2>
 <p>仓库是 openMCS/openmcs-server，2026-10-03 建仓，采用 AGPL-3.0 许可证。2026-12-13 查询时为 15 星、301 次提交。</p>
@@ -2926,16 +2948,27 @@
 <td>1 分 54 秒</td>
 </tr>
 <tr>
-<td>mcvideo-emergency</td>
+<td>mcvideo-emergency（首次）</td>
 <td>23 项功能检查</td>
 <td>功能项全过，抓包判定 FAIL</td>
 <td>—</td>
 </tr>
+<tr>
+<td>mcvideo-emergency（12-16 补抓包镜像重跑）</td>
+<td>26 项检查</td>
+<td>1 passed / 0 failed，抓包 263,834 字节</td>
+<td>约 0.6 分钟</td>
+</tr>
 </tbody>
 </table>
 <p>smoke-mcdata 的两个场景是 MCData SDS 与 outbound flow。mcvideo-emergency 的 23 项功能检查覆盖紧急 INVITE、紧急告警、优先级抢占、紧急组呼建立与拆除等。</p>
-<p>这张表要分两层读：场景选择项看 passed/failed，mcvideo-emergency 看功能检查与工具汇总判定。23 项功能检查全过，说明紧急呼叫相关流程在功能层面被走到；抓包 0 字节，说明没有可用的报文证据，工具判 FAIL 是对证据缺失的正确反应。</p>
-<p>必须单独说明 mcvideo-emergency：23 项功能检查确实全过，但工具在汇总时判定 FAIL，因为 Codespaces 环境下生成的 pcap 文件是 0 字节。抓包在这个环境里全为空，判 FAIL 是工具的正确行为。想对照 SIP 报文，要么换环境，要么改用 debug TCP 日志。不能把“功能项全过”写成“场景通过”，也不能把 FAIL 平均成“基本通过”。</p>
+<p>这张表要分两层读：场景选择项看 passed/failed，mcvideo-emergency 看功能检查与工具汇总判定。首次运行里 23 项功能检查全过，说明紧急呼叫相关流程在功能层面被走到；抓包 0 字节，说明没有可用的报文证据，工具判 FAIL 是对证据缺失的正确反应。重跑结果见下一节。</p>
+<h2 id="2026-12-16">更正与重跑（2026-12-16）<a class="headerlink" href="#2026-12-16" title="Permanent link">&para;</a></h2>
+<p>首版把 mcvideo-emergency 的 FAIL 解释为“抓包在 Codespaces 环境里全为空”，并建议“换环境或改用 debug TCP 日志”。这个解释不对，现更正如下。</p>
+<p><strong>抓包为空的真实原因是抓包镜像缺失，与 Codespaces 和 TLS 无关。</strong> 回归脚本默认就是明文 <code>--debug-sip</code> 的 TCP 实验，只有加 <code>--tls</code> 才加密。场景用一个 tcpdump 容器抓包，镜像名是 <code>openmcx-dev:0.1</code>，它属于自建镜像路线，预置镜像路线里没有，所以抓包容器根本没起来。证据是首次运行留下的抓包日志：<code>Unable to find image 'openmcx-dev:0.1' locally</code>。这和语音夹具缺失是同一类问题。同一次运行里 <code>prearranged-wire.pcap</code>、<code>mcdata-sds-wire.pcap</code> 也是 0 字节，是同一个原因。</p>
+<p><strong>补救方法（仅在实验环境本地，不改仓库）。</strong> 先拉取仓库 <code>tools/tutorial-compose.py</code> 里按摘要固定的 netshoot 镜像（自带 tcpdump），打成 <code>openmcx-dev:0.1</code> 标签。直接使用时 tcpdump 报 <code>Couldn't change to 'root' uid=0 gid=0: Operation not permitted</code>：场景给抓包容器 <code>--cap-drop ALL --cap-add NET_RAW</code>，而 <code>-Z root</code> 的用户切换需要 <code>CAP_SETUID/SETGID</code>。因此我在这个镜像里加了一个包装脚本，丢掉 <code>-Z</code> 参数后再调用 tcpdump。</p>
+<p><strong>重跑结果。</strong> 同一台 Codespace、同一套 1.0.0 预置镜像，<code>tools/regress.py --select =mcvideo-emergency</code>：1 passed / 0 failed，26 项检查全部通过，其中 MV-EM-08 的 3 项 SIP 报文检查此前因没有抓包而无法执行，现在通过。抓包文件 263,834 字节、308 个报文。我读了抓包：紧急组呼的 INVITE 带 <code>Resource-Priority: mcpttp.15</code>，紧迫危险的 INVITE 带 <code>mcpttp.10</code>，紧急告警是 SIP MESSAGE，正文含 <code>alert-ind</code> 为 true 的 mcvideo-info 和 mcvideo-location-info 两个部分。</p>
+<p><strong>这个结果该怎么读。</strong> 它说明预置镜像路线下这个场景在功能层和 SIP 报文层都能通过，但抓包是靠我临时拼的镜像补出来的，不是官方镜像的产物。它仍然只是单系统冒烟，不涉及时延、互通和性能。首次 FAIL 的记录保留，不改写。</p>
 <h2 id="_4">边界与不适用场景<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>未做互通认证。单系统版：没有系统间互联/网关，没有离网 ProSe，没有 LMR/GSM-R 互通，没有 FRMCS 扩展。QoS 经 NEF 的部分未做，时延与 MOS 未测。</p>
 <p>逐项看，这些缺失对实际应急场景的含义不同：未做互通认证，意味着不能对外声称与其它 MCX 实现或网络设备完成标准互通；没有系统间互联/网关，说明验证的是单系统内流程，而不是跨系统互联；没有离网 ProSe，意味着不覆盖脱离网络覆盖时的直接通信形态；没有 LMR/GSM-R 互通，意味着不能用来验证与既有系统的对接；没有 FRMCS 扩展，则说明它不是面向铁路通信的完整验证环境。QoS 经 NEF 的部分未做、时延与 MOS 未测，则意味着它不能回答服务质量与性能是否达标。</p>
@@ -3023,10 +3056,10 @@ python3 tools/regress.py --images 1.0.0 --client-image openmcx-client:1.0.0 --se
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
