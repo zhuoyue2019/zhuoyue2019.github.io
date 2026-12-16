@@ -1,7 +1,7 @@
 # OpenMCS 实测：开源 R19 MCX 服务端真能跑吗？
 
-> 一句话导读：在一台 4 核/16GB 的 amd64 Codespaces 上，OpenMCS 的冒烟场景全部通过，但视频紧急呼叫因抓包为空被判 FAIL。
-> 版本：v1.0 ｜ 更新：2026-12-13 ｜ 实测环境：GitHub Codespaces 4 核/16GB
+> 一句话导读：在一台 4 核/16GB 的 amd64 Codespaces 上，OpenMCS 的冒烟场景全部通过。视频紧急呼叫首次因抓包为空被判 FAIL，原因是抓包镜像缺失；补齐后重跑，26 项检查全部通过。
+> 版本：v1.1 ｜ 更新：2026-12-16（更正抓包为空的原因，见“更正与重跑”） ｜ 实测环境：GitHub Codespaces 4 核/16GB
 
 ## 结论先行
 
@@ -9,7 +9,7 @@
 
 这里的“能跑”，指的是在指定架构和官方预置镜像的前提下，容器能够启动、客户端能够完成授权、选定场景能够执行并给出结果；它回答的是“这套开源栈在当前机器上有没有形成可观察的运行闭环”。而“可交付”还要回答互通、性能、运维、许可、支持等一整套问题，一次冒烟实测回答不了这些。
 
-在 amd64 环境、使用官方预置镜像 openmcx/\*:1.0.0 的前提下，`--select smoke` 展开的 5 个场景全部通过，`--select smoke-mcdata` 的 2 个场景也全部通过。mcvideo-emergency 的 23 项功能检查同样全过，但工具最终判定为 FAIL，原因是抓包文件在 Codespaces 里是 0 字节。这一条按 FAIL 记录，不折算成通过，也不写成“基本通过”。
+在 amd64 环境、使用官方预置镜像 openmcx/\*:1.0.0 的前提下，`--select smoke` 展开的 5 个场景全部通过，`--select smoke-mcdata` 的 2 个场景也全部通过。mcvideo-emergency 首次运行时 23 项功能检查全过，但工具最终判定为 FAIL，因为抓包文件是 0 字节。这一条首次结果按 FAIL 记录，不折算成通过。2026-12-16 补齐抓包镜像后重跑，26 项检查（含 3 项 SIP 报文检查）全部通过，详见“更正与重跑”。
 
 同时，这不代表它可以上生产：它没有做互通认证，是单系统版本，时延和 MOS 都没有测过。许可证是 AGPL-3.0，对收费产品或单位部署而言是一条红线。我的定位判断是——它是一个合格的规范验证台和内容素材来源，不是一套可交付的 MCX 平台。
 
@@ -53,13 +53,24 @@
 | --- | --- | --- | --- |
 | `--select smoke` | 5（3 个 lab） | 5 passed / 0 failed | 2 分 22 秒 |
 | `--select smoke-mcdata` | 2 | 2 passed / 0 failed | 1 分 54 秒 |
-| mcvideo-emergency | 23 项功能检查 | 功能项全过，抓包判定 FAIL | — |
+| mcvideo-emergency（首次） | 23 项功能检查 | 功能项全过，抓包判定 FAIL | — |
+| mcvideo-emergency（12-16 补抓包镜像重跑） | 26 项检查 | 1 passed / 0 failed，抓包 263,834 字节 | 约 0.6 分钟 |
 
 smoke-mcdata 的两个场景是 MCData SDS 与 outbound flow。mcvideo-emergency 的 23 项功能检查覆盖紧急 INVITE、紧急告警、优先级抢占、紧急组呼建立与拆除等。
 
-这张表要分两层读：场景选择项看 passed/failed，mcvideo-emergency 看功能检查与工具汇总判定。23 项功能检查全过，说明紧急呼叫相关流程在功能层面被走到；抓包 0 字节，说明没有可用的报文证据，工具判 FAIL 是对证据缺失的正确反应。
+这张表要分两层读：场景选择项看 passed/failed，mcvideo-emergency 看功能检查与工具汇总判定。首次运行里 23 项功能检查全过，说明紧急呼叫相关流程在功能层面被走到；抓包 0 字节，说明没有可用的报文证据，工具判 FAIL 是对证据缺失的正确反应。重跑结果见下一节。
 
-必须单独说明 mcvideo-emergency：23 项功能检查确实全过，但工具在汇总时判定 FAIL，因为 Codespaces 环境下生成的 pcap 文件是 0 字节。抓包在这个环境里全为空，判 FAIL 是工具的正确行为。想对照 SIP 报文，要么换环境，要么改用 debug TCP 日志。不能把“功能项全过”写成“场景通过”，也不能把 FAIL 平均成“基本通过”。
+## 更正与重跑（2026-12-16）
+
+首版把 mcvideo-emergency 的 FAIL 解释为“抓包在 Codespaces 环境里全为空”，并建议“换环境或改用 debug TCP 日志”。这个解释不对，现更正如下。
+
+**抓包为空的真实原因是抓包镜像缺失，与 Codespaces 和 TLS 无关。** 回归脚本默认就是明文 `--debug-sip` 的 TCP 实验，只有加 `--tls` 才加密。场景用一个 tcpdump 容器抓包，镜像名是 `openmcx-dev:0.1`，它属于自建镜像路线，预置镜像路线里没有，所以抓包容器根本没起来。证据是首次运行留下的抓包日志：`Unable to find image 'openmcx-dev:0.1' locally`。这和语音夹具缺失是同一类问题。同一次运行里 `prearranged-wire.pcap`、`mcdata-sds-wire.pcap` 也是 0 字节，是同一个原因。
+
+**补救方法（仅在实验环境本地，不改仓库）。** 先拉取仓库 `tools/tutorial-compose.py` 里按摘要固定的 netshoot 镜像（自带 tcpdump），打成 `openmcx-dev:0.1` 标签。直接使用时 tcpdump 报 `Couldn't change to 'root' uid=0 gid=0: Operation not permitted`：场景给抓包容器 `--cap-drop ALL --cap-add NET_RAW`，而 `-Z root` 的用户切换需要 `CAP_SETUID/SETGID`。因此我在这个镜像里加了一个包装脚本，丢掉 `-Z` 参数后再调用 tcpdump。
+
+**重跑结果。** 同一台 Codespace、同一套 1.0.0 预置镜像，`tools/regress.py --select =mcvideo-emergency`：1 passed / 0 failed，26 项检查全部通过，其中 MV-EM-08 的 3 项 SIP 报文检查此前因没有抓包而无法执行，现在通过。抓包文件 263,834 字节、308 个报文。我读了抓包：紧急组呼的 INVITE 带 `Resource-Priority: mcpttp.15`，紧迫危险的 INVITE 带 `mcpttp.10`，紧急告警是 SIP MESSAGE，正文含 `alert-ind` 为 true 的 mcvideo-info 和 mcvideo-location-info 两个部分。
+
+**这个结果该怎么读。** 它说明预置镜像路线下这个场景在功能层和 SIP 报文层都能通过，但抓包是靠我临时拼的镜像补出来的，不是官方镜像的产物。它仍然只是单系统冒烟，不涉及时延、互通和性能。首次 FAIL 的记录保留，不改写。
 
 ## 边界与不适用场景
 
