@@ -84,6 +84,9 @@ nav:
         - TR 23.790 FRMCS 应用架构: mcx/deep-dive/23790.md
         - TR 24.980 Gm 参考点最低要求: mcx/deep-dive/24980.md
       - 问答:
+        - MCPTT、MCVideo、MCData区别: mcx/faq-three-services.md
+        - MCX 离网通信: mcx/faq-off-network.md
+        - MCX 组呼流程: mcx/faq-group-call-flow.md
         - MCPTT vs 普通对讲机: mcx/faq-mcptt-vs-intercom.md
         - MCX 与 5G 切片: mcx/faq-mcx-vs-5g-slicing.md
         - QoS 优先级保障: mcx/faq-mcx-qos-priority.md

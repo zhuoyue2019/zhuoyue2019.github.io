@@ -11,6 +11,8 @@
 5. [应急视角](emergency.md)：聚焦应急指挥场景，映射 MCX 的语音、视频与数据集群能力。
 6. [跟踪动态](tracking.md)：查看里程碑时间表、规范版本 Watchlist 及最新跟踪日志。
 
+入门问答：[MCPTT、MCVideo、MCData有什么区别？](faq-three-services.md) · [MCX离网通信是什么？](faq-off-network.md) · [MCX组呼流程是怎样的？](faq-group-call-flow.md)
+
 ## MCX 是什么
 
 MCX（Mission Critical Services，关键任务业务）是 3GPP 定义的一套基于公共蜂窝网络的关键任务通信服务集合。它旨在为公共安全及关键行业提供高可靠、低时延的宽带通信能力。MCX 包含三大核心业务：
