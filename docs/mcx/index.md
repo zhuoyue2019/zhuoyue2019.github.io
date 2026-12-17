@@ -5,7 +5,7 @@
 ## 阅读路径
 
 1. [总览](index.md)：建立 MCX 整体概念框架，理解业务定义与演进脉络。
-2. [关键规范清单](specs.md)：查阅 26 条核心 3GPP 规范编号，了解 Stage 1/2/3 及安全规范分布。
+2. [关键规范清单](specs.md)：查阅 25 条核心 3GPP 规范编号，了解 Stage 1/2/3 及安全规范分布。
 3. [架构详解](architecture.md)：深入解析 TS 23.280 公共架构及三大业务具体架构。
 4. [3GPP vs 中国对照](comparison.md)：对比 B-TrunC、5G-R 等国内标准与 3GPP MCX 的异同。
 5. [应急视角](emergency.md)：聚焦应急指挥场景，映射 MCX 的语音、视频与数据集群能力。
@@ -46,7 +46,7 @@ MCX（Mission Critical Services，关键任务业务）是 3GPP 定义的一套�
 | 篇目 | 一句话导读 | 状态 |
 | :--- | :--- | :--- |
 | [总览](index.md) | 概念框架与演进脉络，5 分钟入门 | ✅ |
-| [关键规范清单](specs.md) | 26 条 3GPP MCX 规范编号与版本全表（Stage 1/2/3 + 安全），Rel-19 为主、含 Rel-20 说明 | ✅ |
+| [关键规范清单](specs.md) | 25 条 3GPP MCX 规范编号与版本全表（Stage 1/2/3 + 安全），Rel-19 为主、含 Rel-20 说明 | ✅ |
 | [架构详解](architecture.md) | 公共架构 TS 23.280 与三大业务架构（TS 23.379/23.281/23.282），以及 MCX over 5GS（TS 23.289） | ✅ |
 | [3GPP vs 中国对照](comparison.md) | B-TrunC 行标、铁路 5G-R 暂行规范、应急自组网 YJ/T 42 系列，与 3GPP MCX 的对照 | ✅ |
 | [应急视角](emergency.md) | 应急指挥场景下的 MCX 能力映射（语音/视频/数据集群能力） | ✅ |
