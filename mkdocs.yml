@@ -29,8 +29,8 @@ markdown_extensions:
 nav:
   - 首页: index.md
   - 3GPP UAS:
-      - 总览: 3gpp-uas/index.md
-      - 关键规范清单: 3gpp-uas/specs.md
+      - 3GPP UAS 总览: 3gpp-uas/index.md
+      - UAS 关键规范清单: 3gpp-uas/specs.md
       - Rel-20 ISAC for UAV 深度报告: 3gpp-uas/isac-for-uav.md
       - 跟踪动态: 3gpp-uas/tracking.md
       - 标准深入理解:
@@ -40,14 +40,14 @@ nav:
         - TS 33.256 UAS 安全: 3gpp-uas/deep-dive/33256.md
         - TR 36.777 无人机增强支持研究: 3gpp-uas/deep-dive/36777.md
   - 跟踪平台:
-      - 总览: tracking/index.md
+      - 跟踪平台总览: tracking/index.md
       - 知识库状态: tracking/status.md
       - 3GPP UAS 规范跟踪: 3gpp-uas/tracking.md
       - 低空政策跟踪: tracking/policy.md
       - MCX 规范跟踪: mcx/tracking.md
   - MCX:
-      - 总览: mcx/index.md
-      - 关键规范清单: mcx/specs.md
+      - MCX 关键任务通信总览: mcx/index.md
+      - MCX 关键规范清单: mcx/specs.md
       - 逻辑架构: mcx/architecture.md
       - 3GPP vs 中国对照: mcx/comparison.md
       - 应急通信视角: mcx/emergency.md
@@ -89,7 +89,7 @@ nav:
         - MCVideo vs 视频通话: mcx/faq-mcvideo-vs-video-call.md
         - 国内应急行业现状: mcx/faq-mcx-china-emergency.md
   - 6G 追踪:
-      - 总览: 6g/index.md
+      - 6G 核心网追踪总览: 6g/index.md
       - 三条路线之争: 6g/core-routes.md
       - 三册精读:
         - KI 全景地图: 6g/ki-map.md
@@ -107,7 +107,7 @@ nav:
         - 全文: 6g/ai-intent-full.md
       - 跟踪动态: 6g/tracking.md
   - 应急政策:
-      - 总览: emergency/index.md
+      - 应急政策总览: emergency/index.md
       - 近五年政策清单（2021–2026）: emergency/policy-list-2021-2026.md
       - 法律法规: emergency/laws.md
   - 免费 API:
