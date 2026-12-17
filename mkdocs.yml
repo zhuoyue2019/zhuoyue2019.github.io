@@ -1,4 +1,5 @@
 site_name: Alex 的知识库
+site_url: https://zhuoyue2019.github.io/
 site_description: 3GPP UAS、无人机通信、应急政策等知识沉淀
 site_author: Alex
 
@@ -32,9 +33,9 @@ nav:
       - 3GPP UAS 总览: 3gpp-uas/index.md
       - UAS 关键规范清单: 3gpp-uas/specs.md
       - Rel-20 ISAC for UAV 深度报告: 3gpp-uas/isac-for-uav.md
-      - 跟踪动态: 3gpp-uas/tracking.md
+      - UAS 跟踪动态: 3gpp-uas/tracking.md
       - 标准深入理解:
-        - 总览: 3gpp-uas/deep-dive/index.md
+        - UAS 标准深入理解总览: 3gpp-uas/deep-dive/index.md
         - TS 22.125 UAS 业务需求: 3gpp-uas/deep-dive/22125.md
         - TS 23.256 UAS 架构: 3gpp-uas/deep-dive/23256.md
         - TS 33.256 UAS 安全: 3gpp-uas/deep-dive/33256.md
@@ -51,12 +52,12 @@ nav:
       - 逻辑架构: mcx/architecture.md
       - 3GPP vs 中国对照: mcx/comparison.md
       - 应急通信视角: mcx/emergency.md
-      - 跟踪动态: mcx/tracking.md
+      - MCX 跟踪动态: mcx/tracking.md
       - OpenMCS 实测:
         - 实测记录: mcx/openmcs-lab.md
         - 实测 × 规范对照: mcx/openmcs-spec-map.md
       - 标准深入理解:
-        - 总览: mcx/deep-dive/index.md
+        - MCX 标准深入理解总览: mcx/deep-dive/index.md
         - TS 22.280 MCCoRe 通用需求: mcx/deep-dive/22280.md
         - TS 22.179 MCPTT: mcx/deep-dive/22179.md
         - TS 22.281 MCVideo: mcx/deep-dive/22281.md
@@ -94,18 +95,18 @@ nav:
       - 三册精读:
         - KI 全景地图: 6g/ki-map.md
         - 分册 01 架构底座:
-          - 速读: 6g/vol01.md
-          - 全文: 6g/vol01-full.md
+          - 分册 01 速读: 6g/vol01.md
+          - 分册 01 全文: 6g/vol01-full.md
         - 分册 02 能力开放与感知:
-          - 速读: 6g/vol02.md
-          - 全文: 6g/vol02-full.md
+          - 分册 02 速读: 6g/vol02.md
+          - 分册 02 全文: 6g/vol02-full.md
         - 分册 03 MCX 专册:
-          - 速读: 6g/vol03.md
-          - 全文: 6g/vol03-full.md
+          - 分册 03 速读: 6g/vol03.md
+          - 分册 03 全文: 6g/vol03-full.md
       - AI / Intent 研读笔记:
-        - 速读: 6g/ai-intent.md
-        - 全文: 6g/ai-intent-full.md
-      - 跟踪动态: 6g/tracking.md
+        - AI/Intent 速读: 6g/ai-intent.md
+        - AI/Intent 全文: 6g/ai-intent-full.md
+      - 6G 跟踪动态: 6g/tracking.md
   - 应急政策:
       - 应急政策总览: emergency/index.md
       - 近五年政策清单（2021–2026）: emergency/policy-list-2021-2026.md
