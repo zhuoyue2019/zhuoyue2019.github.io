@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:14px;color:#1a1a1a;background:#fff}
+@media(prefers-color-scheme:dark){body{color:#eee;background:#1e2129}.card{background:#262a35!important;border-color:#3a3f4d!important}.muted{color:#9aa3b2!important}}
+.title{font-weight:700;margin-bottom:4px}.muted{font-size:13px;color:#666;margin-bottom:10px}
+.card{text-align:center;padding:10px;border:1px solid #ddd;border-radius:10px;background:#fafafa;margin-bottom:10px}
+.row{display:flex;gap:8px}.col{flex:1;text-align:center}
+button.ptt{margin-top:6px;width:100%;padding:12px;border-radius:10px;border:0;background:#3f51b5;color:#fff;font-weight:700;touch-action:none;cursor:pointer}
+button.emg{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid #c0392b;background:transparent;color:#c0392b;font-weight:700;cursor:pointer}
+#log{margin-top:10px;font-size:13px;line-height:1.7;color:#666;min-height:70px}
+.active{border-color:#3f51b5!important;font-weight:700}
+</style></head><body>
+<div class="title">MCX 组呼话权演示（TS 23.379）</div>
+<div class="muted">按住任意终端的 PTT 说话，松开释放话权；有人说话时别人按 PTT 会被服务器拒绝；紧急呼叫可抢占。</div>
+<div id="srv" class="card">MCPTT 服务器 · 话权空闲</div>
+<div class="row" id="row"></div>
+<button class="emg" id="emg">终端 C 发起紧急呼叫（抢占话权）</button>
+<div id="log"></div>
+<script>
+var names=['A','B','C'],roles=['消防员','指挥员','急救员'],holder=-1,emgHold=false;
+var row=document.getElementById('row'),srv=document.getElementById('srv'),log=document.getElementById('log');
+names.forEach(function(n,i){
+ var d=document.createElement('div');d.className='col';
+ d.innerHTML='<div class="card" id="t'+i+'" style="margin:0">终端 '+n+'<br><span class="muted">'+roles[i]+'</span></div><button class="ptt" id="b'+i+'">按住 PTT</button>';
+ row.appendChild(d);});
+function say(m){log.innerHTML='▸ '+m+'<br>'+log.innerHTML.split('<br>').slice(0,3).join('<br>');}
+function render(){srv.textContent=holder<0?'MCPTT 服务器 · 话权空闲':'MCPTT 服务器 · 话权在终端 '+names[holder]+(emgHold?'（紧急）':'')+'，语音流分发给全组';
+ names.forEach(function(n,i){document.getElementById('t'+i).classList.toggle('active',i===holder);});}
+function press(i){if(holder===i)return;
+ if(holder>=0){say('终端 '+names[i]+' 请求话权 → 服务器拒绝（话权在 '+names[holder]+'）');return;}
+ holder=i;emgHold=false;say('终端 '+names[i]+' 按 PTT → 服务器仲裁通过 → 全组自动接听播放');render();}
+function release(i){if(holder===i&&!emgHold){holder=-1;say('终端 '+names[i]+' 松开 PTT → 话权释放');render();}}
+names.forEach(function(n,i){var b=document.getElementById('b'+i);
+ b.addEventListener('pointerdown',function(e){e.preventDefault();press(i);});
+ b.addEventListener('pointerup',function(){release(i);});
+ b.addEventListener('pointerleave',function(){release(i);});});
+document.getElementById('emg').addEventListener('click',function(){
+ if(holder===2&&emgHold){holder=-1;emgHold=false;say('紧急呼叫结束 → 话权释放');}
+ else{holder=2;emgHold=true;say('终端 C 紧急呼叫 → 服务器抢占话权 → 全组优先收听');}
+ render();});
+render();
+</script></body></html>
