@@ -1,6 +1,10 @@
 # Alex 的知识库 · 站点源码
 
-线上地址：https://zhuoyue2019.github.io/ （MkDocs Material）
+主站（私密，2026-12-17 起）：https://alex-kb.pages.dev/ （Cloudflare Pages，HTTP Basic 认证，MkDocs Material）
+旧公开站：https://zhuoyue2019.github.io/ （GitHub Pages，仍在线，去留待定）
+
+- 私密站的密码门是 `docs/_worker.js` + `docs/_routes.json`，账号密码只存在 Cloudflare Pages 环境变量 `BASIC_USER` / `BASIC_PASS` 中，**不得写进仓库、README、提交信息或聊天记录**。未配置时站点返回 503。
+- 两个站点都从本仓库 `main` 构建：push 一次，两边各自重新发布。
 
 ## 权威源与发布规则
 
