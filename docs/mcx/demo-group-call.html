@@ -1,42 +1,97 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{font-family:system-ui,sans-serif;margin:0;padding:14px;color:#1a1a1a;background:#fff}
-@media(prefers-color-scheme:dark){body{color:#eee;background:#1e2129}.card{background:#262a35!important;border-color:#3a3f4d!important}.muted{color:#9aa3b2!important}}
-.title{font-weight:700;margin-bottom:4px}.muted{font-size:13px;color:#666;margin-bottom:10px}
-.card{text-align:center;padding:10px;border:1px solid #ddd;border-radius:10px;background:#fafafa;margin-bottom:10px}
-.row{display:flex;gap:8px}.col{flex:1;text-align:center}
-button.ptt{margin-top:6px;width:100%;padding:12px;border-radius:10px;border:0;background:#3f51b5;color:#fff;font-weight:700;touch-action:none;cursor:pointer}
-button.emg{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid #c0392b;background:transparent;color:#c0392b;font-weight:700;cursor:pointer}
-#log{margin-top:10px;font-size:13px;line-height:1.7;color:#666;min-height:70px}
-.active{border-color:#3f51b5!important;font-weight:700}
+body{font-family:system-ui,sans-serif;margin:0;padding:12px;color:#1a1a1a;background:#fff}
+@media(prefers-color-scheme:dark){body{color:#eee;background:#1e2129}}
+.title{font-weight:700}.cap{font-size:14px;min-height:42px;margin:8px 0;line-height:1.5}
+svg{width:100%;height:auto;display:block;border-radius:12px}
+.row{display:flex;gap:8px;margin-top:10px}
+button{flex:1;padding:11px;border-radius:10px;border:0;background:#3f51b5;color:#fff;font-weight:700;cursor:pointer;touch-action:none}
+button.emg{background:#c0392b}button.ghost{background:transparent;border:1px solid #888;color:inherit}
+.wave{animation:wv .5s infinite alternate}@keyframes wv{from{opacity:.25}to{opacity:1}}
+.arc{stroke-dasharray:6 6;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}
 </style></head><body>
-<div class="title">MCX 组呼话权演示（TS 23.379）</div>
-<div class="muted">按住任意终端的 PTT 说话，松开释放话权；有人说话时别人按 PTT 会被服务器拒绝；紧急呼叫可抢占。</div>
-<div id="srv" class="card">MCPTT 服务器 · 话权空闲</div>
-<div class="row" id="row"></div>
-<button class="emg" id="emg">终端 C 发起紧急呼叫（抢占话权）</button>
-<div id="log"></div>
+<div class="title">火灾现场 · MCX 组呼话权演示（TS 23.379）</div>
+<div class="cap" id="cap">点「自动播放」看完整流程，或直接按住下面任意 PTT。</div>
+<svg viewBox="0 0 640 360" role="img" aria-label="MCX组呼场景动画">
+<rect width="640" height="360" fill="#0f1b2d"/>
+<rect y="290" width="640" height="70" fill="#16283f"/>
+<g fill="#1d3552"><rect x="20" y="180" width="70" height="110"/><rect x="110" y="140" width="60" height="150"/><rect x="470" y="160" width="65" height="130"/><rect x="555" y="200" width="60" height="90"/></g>
+<g fill="#ffd166" opacity=".85"><rect x="35" y="200" width="10" height="12"/><rect x="55" y="230" width="10" height="12"/><rect x="125" y="165" width="10" height="12"/><rect x="140" y="200" width="10" height="12"/><rect x="490" y="185" width="10" height="12"/><rect x="570" y="225" width="10" height="12"/></g>
+<text x="140" y="130" fill="#ff8c42" font-size="26">🔥</text>
+<g id="arcs"></g>
+<g id="srvG"><rect x="270" y="40" width="100" height="46" rx="8" fill="#243b5c" stroke="#5b84c4"/>
+<text x="320" y="60" fill="#fff" font-size="13" text-anchor="middle">MCPTT 服务器</text>
+<text id="srvT" x="320" y="78" fill="#9fc1ee" font-size="11" text-anchor="middle">话权空闲</text></g>
+<g id="terms"></g>
+</svg>
+<div class="row">
+<button id="play">▶ 自动播放</button>
+<button class="ptt" data-i="0">A 消防员 PTT</button>
+<button class="ptt" data-i="1">B 指挥员 PTT</button>
+<button class="ptt" data-i="2">C 急救员 PTT</button>
+<button class="emg" id="emg">C 紧急呼叫</button>
+</div>
 <script>
-var names=['A','B','C'],roles=['消防员','指挥员','急救员'],holder=-1,emgHold=false;
-var row=document.getElementById('row'),srv=document.getElementById('srv'),log=document.getElementById('log');
+var names=['A','B','C'],roles=['消防员','指挥员','急救员'],icons=['🧑‍🚒','🧑‍✈️','🧑‍⚕️'];
+var xs=[110,320,530],holder=-1,emgHold=false,timers=[];
+var terms=document.getElementById('terms'),arcs=document.getElementById('arcs'),cap=document.getElementById('cap'),srvT=document.getElementById('srvT');
+var NS='http://www.w3.org/2000/svg';
 names.forEach(function(n,i){
- var d=document.createElement('div');d.className='col';
- d.innerHTML='<div class="card" id="t'+i+'" style="margin:0">终端 '+n+'<br><span class="muted">'+roles[i]+'</span></div><button class="ptt" id="b'+i+'">按住 PTT</button>';
- row.appendChild(d);});
-function say(m){log.innerHTML='▸ '+m+'<br>'+log.innerHTML.split('<br>').slice(0,3).join('<br>');}
-function render(){srv.textContent=holder<0?'MCPTT 服务器 · 话权空闲':'MCPTT 服务器 · 话权在终端 '+names[holder]+(emgHold?'（紧急）':'')+'，语音流分发给全组';
- names.forEach(function(n,i){document.getElementById('t'+i).classList.toggle('active',i===holder);});}
-function press(i){if(holder===i)return;
- if(holder>=0){say('终端 '+names[i]+' 请求话权 → 服务器拒绝（话权在 '+names[holder]+'）');return;}
- holder=i;emgHold=false;say('终端 '+names[i]+' 按 PTT → 服务器仲裁通过 → 全组自动接听播放');render();}
-function release(i){if(holder===i&&!emgHold){holder=-1;say('终端 '+names[i]+' 松开 PTT → 话权释放');render();}}
-names.forEach(function(n,i){var b=document.getElementById('b'+i);
- b.addEventListener('pointerdown',function(e){e.preventDefault();press(i);});
+ var g=document.createElementNS(NS,'g');
+ g.innerHTML='<circle id="c'+i+'" cx="'+xs[i]+'" cy="270" r="34" fill="#243b5c" stroke="#5b84c4" stroke-width="2"/>'
+ +'<text x="'+xs[i]+'" y="278" font-size="26" text-anchor="middle">'+icons[i]+'</text>'
+ +'<text x="'+xs[i]+'" y="325" fill="#fff" font-size="13" text-anchor="middle">终端 '+n+' · '+roles[i]+'</text>'
+ +'<g id="w'+i+'" style="display:none"><rect class="wave" x="'+(xs[i]+40)+'" y="252" width="4" height="18" fill="#ffd166"/><rect class="wave" x="'+(xs[i]+48)+'" y="246" width="4" height="30" fill="#ffd166"/><rect class="wave" x="'+(xs[i]+56)+'" y="255" width="4" height="12" fill="#ffd166"/></g>'
+ +'<text id="ear'+i+'" x="'+(xs[i]-52)+'" y="262" font-size="16" style="display:none">🔊</text>';
+ terms.appendChild(g);});
+function drawArcs(){
+ arcs.innerHTML='';
+ if(holder<0)return;
+ names.forEach(function(n,i){
+  var p=document.createElementNS(NS,'path');
+  var mx=(xs[i]+320)/2;
+  p.setAttribute('d','M'+xs[i]+' 236 Q'+mx+' 120 320 88');
+  p.setAttribute('fill','none');
+  p.setAttribute('stroke',i===holder?(emgHold?'#ff5252':'#ffd166'):'#5b84c4');
+  p.setAttribute('stroke-width',i===holder?'3':'1.6');
+  p.setAttribute('class','arc');
+  arcs.appendChild(p);});}
+function render(msg){
+ if(msg)cap.textContent=msg;
+ srvT.textContent=holder<0?'话权空闲':'话权：终端 '+names[holder]+(emgHold?'（紧急）':'');
+ names.forEach(function(n,i){
+  document.getElementById('c'+i).setAttribute('stroke',i===holder?(emgHold?'#ff5252':'#ffd166'):'#5b84c4');
+  document.getElementById('c'+i).setAttribute('stroke-width',i===holder?'4':'2');
+  document.getElementById('w'+i).style.display=i===holder?'':'none';
+  document.getElementById('ear'+i).style.display=(holder>=0&&i!==holder)?'':'none';});
+ drawArcs();}
+function press(i,msg){
+ if(holder===i)return;
+ if(holder>=0){render('终端 '+names[i]+' 按 PTT 请求话权 → 服务器拒绝：话权在终端 '+names[holder]+'，同一时刻只能一人说话。');return;}
+ holder=i;emgHold=false;
+ render(msg||('终端 '+names[i]+'（'+roles[i]+'）按 PTT → 服务器仲裁通过 → 语音流分发全组，其他终端自动接听播放。'));}
+function release(i){if(holder===i&&!emgHold){holder=-1;render('终端 '+names[i]+' 松开 PTT → 话权释放，下一个人可以抢话。');}}
+document.querySelectorAll('.ptt').forEach(function(b){
+ var i=+b.dataset.i;
+ b.addEventListener('pointerdown',function(e){e.preventDefault();stopAuto();press(i);});
  b.addEventListener('pointerup',function(){release(i);});
  b.addEventListener('pointerleave',function(){release(i);});});
-document.getElementById('emg').addEventListener('click',function(){
- if(holder===2&&emgHold){holder=-1;emgHold=false;say('紧急呼叫结束 → 话权释放');}
- else{holder=2;emgHold=true;say('终端 C 紧急呼叫 → 服务器抢占话权 → 全组优先收听');}
- render();});
+function emergency(){
+ if(holder===2&&emgHold){holder=-1;emgHold=false;render('紧急呼叫结束 → 话权释放。');}
+ else{holder=2;emgHold=true;render('终端 C 发起紧急呼叫 → 服务器抢占话权 → 全组优先收听，普通话权被收回。');}}
+document.getElementById('emg').addEventListener('click',function(){stopAuto();emergency();});
+function stopAuto(){timers.forEach(clearTimeout);timers=[];}
+document.getElementById('play').addEventListener('click',function(){
+ stopAuto();holder=-1;emgHold=false;
+ var steps=[
+  [0,function(){render('火灾现场：消防员、指挥员、急救员在同一个 MCPTT 组里，终端已注册并附着到组。');}],
+  [2600,function(){press(0,'① 消防员 A 按下 PTT，组呼请求发到 MCPTT 服务器。');}],
+  [5200,function(){render('② 服务器做权限检查和话权仲裁，通过后向全组发通知、建立媒体面，B 和 C 自动接听。');}],
+  [8000,function(){press(1);}],
+  [10600,function(){release(0);}],
+  [13000,function(){press(1,'③ 指挥员 B 抢到话权下达指令，A 和 C 收听。');}],
+  [15800,function(){emergency();}],
+  [18800,function(){emergency();render('流程结束：话权仲裁保证一人说话、紧急优先。现在你可以自由按下面的 PTT 试。');}]];
+ steps.forEach(function(s){timers.push(setTimeout(s[1],s[0]));});});
 render();
 </script></body></html>

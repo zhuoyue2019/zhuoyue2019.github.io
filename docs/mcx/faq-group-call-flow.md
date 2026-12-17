@@ -31,6 +31,6 @@ MCX组呼流程是一个从发起请求到媒体传输的完整闭环，其核�
 
 ## 动手试一下：组呼话权演示
 
-<iframe src="../demo-group-call.html" style="width:100%;height:430px;border:1px solid #ccc;border-radius:12px" loading="lazy" title="MCX组呼话权互动演示"></iframe>
+<iframe src="../demo-group-call.html" style="width:100%;height:580px;border:1px solid #ccc;border-radius:12px" loading="lazy" title="MCX组呼话权互动演示"></iframe>
 
 延伸阅读：[MCX总览](index.md) · [TS 23.379深读](deep-dive/23379.md)
