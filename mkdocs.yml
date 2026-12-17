@@ -1,6 +1,8 @@
 site_name: Alex 的知识库
+not_in_nav: |
+  free-api/config.md
 site_url: https://zhuoyue2019.github.io/
-site_description: 3GPP UAS、无人机通信、应急政策等知识沉淀
+site_description: 3GPP MCX 关键任务通信、6G 架构、UAS 无人机通信与应急政策的长期跟踪：读原文、写白话、做实验、盯版本
 site_author: Alex
 
 theme:
@@ -114,6 +116,4 @@ nav:
       - 应急政策总览: emergency/index.md
       - 近五年政策清单（2021–2026）: emergency/policy-list-2021-2026.md
       - 法律法规: emergency/laws.md
-  - 免费 API:
-      - 配置手册: free-api/config.md
   - 关于: about.md
