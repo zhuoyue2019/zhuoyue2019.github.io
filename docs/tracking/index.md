@@ -2,6 +2,8 @@
 
 > 两条跟踪线，一个入口：**3GPP UAS 规范**（标准侧）与**中国低空政策**（政策侧），每月同步检查一次。MCX 规范跟踪见 [MCX 跟踪动态](../mcx/tracking.md)。
 >
+> 本地知识库的规范数、解析数、条目数与标准里程碑倒计时见 **[知识库状态](status.md)**（脚本自动生成）。
+>
 > 版本：v1.0 ｜ 更新：2026-10-27 ｜ 下次检查：2026-11-08
 
 ## 本期状态（2026-10-27）
@@ -58,4 +60,4 @@
 
 ---
 
-**跟踪平台**：[总览](index.md) · [3GPP UAS 规范跟踪](../3gpp-uas/tracking.md) · [低空政策跟踪](policy.md) · [MCX 规范跟踪](../mcx/tracking.md)
+**跟踪平台**：[总览](index.md) · [知识库状态](status.md) · [3GPP UAS 规范跟踪](../3gpp-uas/tracking.md) · [低空政策跟踪](policy.md) · [MCX 规范跟踪](../mcx/tracking.md)

@@ -36,6 +36,7 @@ nav:
         - TR 36.777 无人机增强支持研究: 3gpp-uas/deep-dive/36777.md
   - 跟踪平台:
       - 总览: tracking/index.md
+      - 知识库状态: tracking/status.md
       - 3GPP UAS 规范跟踪: 3gpp-uas/tracking.md
       - 低空政策跟踪: tracking/policy.md
       - MCX 规范跟踪: mcx/tracking.md
