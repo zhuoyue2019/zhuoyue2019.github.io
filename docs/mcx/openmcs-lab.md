@@ -3,6 +3,9 @@
 > 一句话导读：在一台 4 核/16GB 的 amd64 Codespaces 上，OpenMCS 的冒烟场景全部通过。视频紧急呼叫首次因抓包为空被判 FAIL，原因是抓包镜像缺失；补齐后重跑，26 项检查全部通过。
 > 版本：v1.2 ｜ 更新：2026-12-16（更正抓包原因；厘清场景计数与 outbound flow 的考察对象） ｜ 实测环境：GitHub Codespaces 4 核/16GB
 
+!!! tip "配套阅读"
+    这次实测到底覆盖了 TS 24.379 / 24.380 / 24.281 / 24.282 / 24.581 的哪些条款、哪些没覆盖，见 [实测 × 规范对照](openmcs-spec-map.md)。
+
 ## 结论先行
 
 能跑，但“能跑”的边界必须说清楚。
@@ -115,5 +118,5 @@ python3 tools/regress.py --images 1.0.0 --client-image openmcx-client:1.0.0 --se
 - 限制说明：https://github.com/openMCS/openmcs-server/blob/main/docs/LIMITATIONS.md
 - 官网：https://www.openmcs.com/
 
-**本系列**：[总览](index.md) · [关键规范清单](specs.md) · [架构详解](architecture.md) · [3GPP vs 中国对照](comparison.md) · [应急视角](emergency.md) · [跟踪动态](tracking.md) · [OpenMCS 实测](openmcs-lab.md)
+**本系列**：[总览](index.md) · [关键规范清单](specs.md) · [架构详解](architecture.md) · [3GPP vs 中国对照](comparison.md) · [应急视角](emergency.md) · [跟踪动态](tracking.md) · [OpenMCS 实测](openmcs-lab.md) · [实测 × 规范对照](openmcs-spec-map.md)
 
