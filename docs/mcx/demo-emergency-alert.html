@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:12px;color:#1a1a1a;background:#fff}
+@media(prefers-color-scheme:dark){body{color:#eee;background:#1e2129}.panel{background:#262a35!important;border-color:#3a3f4d!important}}
+.title{font-weight:700}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#e8f5e9;color:#2e7d32;margin-left:6px}
+.cap{font-size:14px;margin:8px 0;line-height:1.6}.cap div{padding:3px 8px;border-radius:6px}.cap .done{color:#888}.cap .cur{background:rgba(63,81,181,.14);font-weight:700}
+svg{width:100%;height:auto;display:block;border-radius:12px}
+.panels{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.panel{flex:1;min-width:240px;border:1px solid #ddd;border-radius:10px;padding:10px;background:#fafafa;font-size:13px;line-height:1.7}
+.panel b{display:block;margin-bottom:4px}
+code{background:rgba(127,127,127,.18);padding:1px 5px;border-radius:4px}
+.hl{background:#fff3cd;border-radius:4px;padding:0 3px}
+.row{display:flex;gap:8px;margin-top:10px}
+button{flex:1;padding:11px;border-radius:10px;border:0;background:#3f51b5;color:#fff;font-weight:700;cursor:pointer}
+button.emg{background:#c0392b}
+.step{opacity:.35;padding:2px 6px;border-radius:6px}.step.done{opacity:.75;color:#2e7d32}.step.on{opacity:1;font-weight:700;background:rgba(63,81,181,.14)}
+
+.seq,.ws{margin-top:12px;border:1px solid #ddd;border-radius:10px;padding:10px;background:#fafafa;font-size:13px}
+@media(prefers-color-scheme:dark){.seq,.ws{background:#262a35;border-color:#3a3f4d}}
+.seq b,.ws b{display:block;margin-bottom:6px}
+.seq .msg{font-family:ui-monospace,monospace;font-size:12px;line-height:1.9;white-space:pre-wrap}
+.ws table{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:11.5px}
+.ws td,.ws th{border-bottom:1px solid rgba(127,127,127,.3);padding:4px 6px;text-align:left}
+.ws .emg-row{background:rgba(255,82,82,.15)}
+.note{font-size:11px;opacity:.7;margin-top:6px}
+</style></head><body>
+<div class="title">试点第1集：紧急告警不是通话<span class="tag">实测依据（单次冒烟抓包）</span></div>
+<div class="cap" id="cap"><div class="cur">队员被困、说不出话，调度台怎么知道？点「自动播放」或「下一步」，完整过程会逐步留在这里。</div></div>
+<svg viewBox="0 0 640 250" role="img" aria-label="紧急告警场景">
+<rect width="640" height="250" fill="#0f1b2d"/><rect y="200" width="640" height="50" fill="#16283f"/>
+<g fill="#1d3552"><rect x="30" y="90" width="80" height="110"/><rect x="130" y="60" width="60" height="140"/><rect x="470" y="80" width="70" height="120"/></g>
+<text x="150" y="55" font-size="24">🔥</text>
+<g id="arcs"></g>
+<circle id="c0" cx="150" cy="185" r="32" fill="#243b5c" stroke="#5b84c4" stroke-width="2"/>
+<text x="150" y="193" font-size="24" text-anchor="middle">🧑‍🚒</text>
+<text x="150" y="235" fill="#fff" font-size="13" text-anchor="middle">被困队员</text>
+<rect x="265" y="30" width="110" height="44" rx="8" fill="#243b5c" stroke="#5b84c4"/>
+<text x="320" y="50" fill="#fff" font-size="13" text-anchor="middle">MCX 服务器</text>
+<text id="srvT" x="320" y="67" fill="#9fc1ee" font-size="11" text-anchor="middle">等待中</text>
+<circle id="c1" cx="500" cy="185" r="32" fill="#243b5c" stroke="#5b84c4" stroke-width="2"/>
+<text x="500" y="193" font-size="24" text-anchor="middle">🖥️</text>
+<text x="500" y="235" fill="#fff" font-size="13" text-anchor="middle">调度台</text>
+<text id="bell" x="545" y="160" font-size="22" style="display:none">🚨</text>
+</svg>
+<div class="panels">
+<div class="panel"><b>信令泳道（发生了什么）</b>
+<div class="step" id="s1">① 队员按下紧急按钮（不说话）</div>
+<div class="step" id="s2">② 终端发 SIP MESSAGE（不是 INVITE 通话）</div>
+<div class="step" id="s3">③ 服务器转发告警到调度台/组内</div>
+<div class="step" id="s4">④ 调度台看到：谁 + 在哪 + 紧急</div></div>
+<div class="panel"><b>抓包证据（OpenMCS 实测，2026-12-16）</b>
+<div id="ev"><div>抓包 263,834 字节 / 308 个报文，mcvideo-emergency 重跑 26 项检查全过。</div></div></div>
+</div>
+<div class="row"><button id="play">▶ 自动播放</button><button id="next">下一步</button><button class="emg" id="reset">重置</button></div>
+<div style="font-size:12px;opacity:.75;margin-top:8px">边界：这是 MCVideo 紧急场景一次冒烟抓包里的告警；MCPTT 同类流程本集未实测，未测时延与互通。类比：墙上的火警按钮——不占线，只送出一张「谁、在哪、紧急」的纸条。</div>
+
+<div class="seq"><b>原标准协议交互流程</b><svg viewBox="0 0 640 226" style="background:#fff;border-radius:8px"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#7b5cd6"/></marker></defs><rect x="18.0" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="70.0" y="25" font-size="12" text-anchor="middle" fill="#333">被困终端</text><line x1="70.0" y1="34" x2="70.0" y2="216" stroke="#bbb"/><rect x="268.0" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="320.0" y="25" font-size="12" text-anchor="middle" fill="#333">MCX 服务器</text><line x1="320.0" y1="34" x2="320.0" y2="216" stroke="#bbb"/><rect x="518.0" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="570.0" y="25" font-size="12" text-anchor="middle" fill="#333">调度台/组内</text><line x1="570.0" y1="34" x2="570.0" y2="216" stroke="#bbb"/><text x="18" y="65" font-size="11" fill="#888">1</text><line x1="70.0" y1="62" x2="320.0" y2="62" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="195.0" y="57" font-size="11.5" text-anchor="middle" fill="#333">SIP MESSAGE（alert-ind=true + 位置）</text><text x="18" y="99" font-size="11" fill="#888">2</text><line x1="320.0" y1="96" x2="570.0" y2="96" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="445.0" y="91" font-size="11.5" text-anchor="middle" fill="#333">转发紧急告警</text><text x="18" y="133" font-size="11" fill="#888">3</text><line x1="570.0" y1="130" x2="320.0" y2="130" stroke="#7b5cd6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/><text x="445.0" y="125" font-size="11.5" text-anchor="middle" fill="#333">告警确认/呈现</text><text x="18" y="167" font-size="11" fill="#888">4</text><line x1="70.0" y1="164" x2="320.0" y2="164" stroke="#7b5cd6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/><text x="195.0" y="159" font-size="11.5" text-anchor="middle" fill="#333">（要通话另走）INVITE 紧急组呼</text></svg><div class="note">流程按 MCX 紧急业务规范机制绘制；条款出处发布前对 TS 24.281/24.379 解析全文核对。</div></div>
+<div class="ws"><b>Wireshark 报文视图（按实测字段重构）</b>
+<table><tr><th>协议</th><th>报文</th><th>关键字段</th></tr><tr class="emg-row"><td>SIP</td><td>MESSAGE</td><td>mcvideo-info: alert-ind=true</td></tr>
+<tr class="emg-row"><td>SIP</td><td>MESSAGE 正文</td><td>mcvideo-location-info（位置）</td></tr>
+<tr><td>SIP</td><td>INVITE（对照）</td><td>Resource-Priority: mcpttp.15</td></tr></table>
+<div class="note">非原始截图：原始抓包在 Codespaces（263,834 字节/308 报文），此处按已读出的真实字段重构行内容，不编造时间戳与地址。</div></div>
+<script>
+var cap=document.getElementById('cap'),ev=document.getElementById('ev'),srvT=document.getElementById('srvT'),arcs=document.getElementById('arcs');
+var NS='http://www.w3.org/2000/svg',step=0,timers=[];
+var steps=[
+ {cap:'① 队员被困说不出话，按下终端上的紧急按钮——注意，他没有发起通话。',ev:'等待报文…',srv:'等待中',arc:0},
+ {cap:'② 终端发出的不是 INVITE（通话邀请），而是一条 SIP MESSAGE——像一张纸条，不占话权。',ev:'抓包实测：紧急告警是 <code>SIP MESSAGE</code>，不是 INVITE。',srv:'收到告警 MESSAGE',arc:1},
+ {cap:'③ 服务器把告警转发给调度台和组内成员，纸条里带了两部分内容。',ev:'正文含两部分：<span class="hl">mcvideo-info（alert-ind = true）</span> + <span class="hl">mcvideo-location-info（位置）</span>。',srv:'转发告警',arc:2},
+ {cap:'④ 调度台立刻看到：谁、在哪、紧急——不用等他开口。之后要通话，再走紧急组呼（下一集）。',ev:'对照：紧急组呼 INVITE 带 <code>Resource-Priority: mcpttp.15</code>，那是通话；告警是 MESSAGE，两者分开。',srv:'告警已送达',arc:2}];
+function arc(n){
+ arcs.innerHTML='';
+ var paths=[[150,153,320,74],[320,74,500,153]];
+ for(var i=0;i<n;i++){var p=document.createElementNS(NS,'path');var a=paths[i];
+  p.setAttribute('d','M'+a[0]+' '+a[1]+' Q'+((a[0]+a[2])/2)+' 60 '+a[2]+' '+a[3]);
+  p.setAttribute('fill','none');p.setAttribute('stroke','#ff5252');p.setAttribute('stroke-width','3');
+  p.setAttribute('stroke-dasharray','6 6');arcs.appendChild(p);}}
+function show(i){
+ step=i;var s=steps[i];
+ cap.innerHTML=steps.slice(0,i+1).map(function(x,j){return '<div class="'+(j<i?'done':'cur')+'">'+x.cap+'</div>';}).join('');
+ ev.innerHTML='<div>抓包 263,834 字节 / 308 个报文，mcvideo-emergency 重跑 26 项检查全过。</div>'+steps.slice(0,i+1).map(function(x,j){return '<div style="'+(j<i?'opacity:.65':'font-weight:700')+'">'+x.ev+'</div>';}).join('');
+ srvT.textContent=s.srv;arc(s.arc);
+ for(var k=1;k<=4;k++)document.getElementById('s'+k).className='step'+(k<i+1?' done':k===i+1?' on':'');
+ document.getElementById('bell').style.display=i>=3?'':'none';
+ document.getElementById('c0').setAttribute('stroke',i>=0?'#ff5252':'#5b84c4');
+ document.getElementById('c1').setAttribute('stroke',i>=3?'#ff5252':'#5b84c4');}
+document.getElementById('next').addEventListener('click',function(){timers.forEach(clearTimeout);show(Math.min(step+1,3));});
+document.getElementById('reset').addEventListener('click',function(){timers.forEach(clearTimeout);step=-1;
+ cap.innerHTML='<div class="cur">队员被困、说不出话，调度台怎么知道？点「自动播放」或「下一步」，完整过程会逐步留在这里。</div>';
+ ev.innerHTML='<div>抓包 263,834 字节 / 308 个报文，mcvideo-emergency 重跑 26 项检查全过。</div>';
+ srvT.textContent='等待中';arc(0);
+ for(var k=1;k<=4;k++)document.getElementById('s'+k).className='step';
+ document.getElementById('bell').style.display='none';});
+document.getElementById('play').addEventListener('click',function(){
+ timers.forEach(clearTimeout);
+ [0,1,2,3].forEach(function(i){timers.push(setTimeout(function(){show(i);},i*3200));});});
+</script></body></html>

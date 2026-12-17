@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:12px;color:#1a1a1a;background:#fff}
+@media(prefers-color-scheme:dark){body{color:#eee;background:#1e2129}.panel{background:#262a35!important;border-color:#3a3f4d!important}}
+.title{font-weight:700}.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#e8f5e9;color:#2e7d32;margin-left:6px}
+.cap{font-size:14px;margin:8px 0;line-height:1.6}.cap div{padding:3px 8px;border-radius:6px}.cap .done{color:#888}.cap .cur{background:rgba(63,81,181,.14);font-weight:700}
+svg{width:100%;height:auto;display:block;border-radius:12px}
+.panels{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.panel{flex:1;min-width:240px;border:1px solid #ddd;border-radius:10px;padding:10px;background:#fafafa;font-size:13px;line-height:1.7}
+.panel b{display:block;margin-bottom:4px}
+code{background:rgba(127,127,127,.18);padding:1px 5px;border-radius:4px}
+.hl{background:#fff3cd;border-radius:4px;padding:0 3px}
+.row{display:flex;gap:8px;margin-top:10px}
+button{flex:1;padding:11px;border-radius:10px;border:0;background:#3f51b5;color:#fff;font-weight:700;cursor:pointer}
+button.emg{background:#c0392b}
+.step{opacity:.35;padding:2px 6px;border-radius:6px}.step.done{opacity:.75;color:#2e7d32}.step.on{opacity:1;font-weight:700;background:rgba(63,81,181,.14)}
+
+.seq,.ws{margin-top:12px;border:1px solid #ddd;border-radius:10px;padding:10px;background:#fafafa;font-size:13px}
+@media(prefers-color-scheme:dark){.seq,.ws{background:#262a35;border-color:#3a3f4d}}
+.seq b,.ws b{display:block;margin-bottom:6px}
+.seq .msg{font-family:ui-monospace,monospace;font-size:12px;line-height:1.9;white-space:pre-wrap}
+.ws table{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:11.5px}
+.ws td,.ws th{border-bottom:1px solid rgba(127,127,127,.3);padding:4px 6px;text-align:left}
+.ws .emg-row{background:rgba(255,82,82,.15)}
+.note{font-size:11px;opacity:.7;margin-top:6px}
+</style></head><body>
+<div class="title">试点第3集：话权一次一人<span class="tag">仅规范依据（TS 24.380 已解析全文）</span></div>
+<div class="cap" id="cap"><div class="cur">三个人同时按 PTT，谁的声音能出去？点「自动播放」或「下一步」，完整过程会逐步留在这里。</div></div>
+<svg viewBox="0 0 640 250" role="img" aria-label="紧急告警场景">
+<rect width="640" height="250" fill="#0f1b2d"/><rect y="200" width="640" height="50" fill="#16283f"/>
+<g fill="#1d3552"><rect x="30" y="90" width="80" height="110"/><rect x="130" y="60" width="60" height="140"/><rect x="470" y="80" width="70" height="120"/></g>
+<text x="150" y="55" font-size="24">🔥</text>
+<g id="arcs"></g>
+<circle id="c0" cx="150" cy="185" r="32" fill="#243b5c" stroke="#5b84c4" stroke-width="2"/>
+<text x="150" y="193" font-size="24" text-anchor="middle">🧑‍🚒</text>
+<text x="150" y="235" fill="#fff" font-size="13" text-anchor="middle">队员A</text>
+<rect x="265" y="30" width="110" height="44" rx="8" fill="#243b5c" stroke="#5b84c4"/>
+<text x="320" y="50" fill="#fff" font-size="13" text-anchor="middle">MCX 服务器</text>
+<text id="srvT" x="320" y="67" fill="#9fc1ee" font-size="11" text-anchor="middle">等待中</text>
+<circle id="c1" cx="500" cy="185" r="32" fill="#243b5c" stroke="#5b84c4" stroke-width="2"/>
+<text x="500" y="193" font-size="24" text-anchor="middle">🖥️</text>
+<text x="500" y="235" fill="#fff" font-size="13" text-anchor="middle">队员B/C</text>
+<text id="bell" x="545" y="160" font-size="22" style="display:none">🚨</text>
+</svg>
+<div class="panels">
+<div class="panel"><b>信令泳道（发生了什么）</b>
+<div class="step" id="s1">① A 按 PTT 申请话权</div>
+<div class="step" id="s2">② 服务器授予，A 发言全组收听</div>
+<div class="step" id="s3">③ B 同时申请，被拒/排队</div>
+<div class="step" id="s4">④ A 松开释放，下一个才能拿</div></div>
+<div class="panel"><b>规范证据（TS 24.380）</b>
+<div id="ev"><div>本集无抓包：依据 TS 24.380 已解析全文的话权控制机制。</div></div></div>
+</div>
+<div class="row"><button id="play">▶ 自动播放</button><button id="next">下一步</button><button class="emg" id="reset">重置</button></div>
+<div style="font-size:12px;opacity:.75;margin-top:8px">边界：本集仅规范依据（TS 24.380），未做话权仲裁实测抓包；排队策略细节以规范与实现为准。类比：会议室只有一支话筒，拿到才能说。</div>
+
+<div class="seq"><b>原标准协议交互流程</b><svg viewBox="0 0 640 226" style="background:#fff;border-radius:8px"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#7b5cd6"/></marker></defs><rect x="18" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="70" y="25" font-size="12" text-anchor="middle" fill="#333">队员A</text><line x1="70" y1="34" x2="70" y2="216" stroke="#bbb"/><rect x="268" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="320" y="25" font-size="12" text-anchor="middle" fill="#333">MCX 服务器</text><line x1="320" y1="34" x2="320" y2="216" stroke="#bbb"/><rect x="518" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="570" y="25" font-size="12" text-anchor="middle" fill="#333">队员B/C</text><line x1="570" y1="34" x2="570" y2="216" stroke="#bbb"/><text x="18" y="65" font-size="11" fill="#888">1</text><line x1="70" y1="62" x2="320" y2="62" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="195" y="57" font-size="11.5" text-anchor="middle" fill="#333">话权申请（Floor Request）</text><text x="18" y="99" font-size="11" fill="#888">2</text><line x1="320" y1="96" x2="70" y2="96" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="195" y="91" font-size="11.5" text-anchor="middle" fill="#333">话权授予（Floor Granted）</text><text x="18" y="133" font-size="11" fill="#888">3</text><line x1="570" y1="130" x2="320" y2="130" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="445" y="125" font-size="11.5" text-anchor="middle" fill="#333">B 申请话权</text><text x="18" y="167" font-size="11" fill="#888">4</text><line x1="320" y1="164" x2="570" y2="164" stroke="#7b5cd6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/><text x="445" y="159" font-size="11.5" text-anchor="middle" fill="#333">拒绝/排队（话权占用中）</text><text x="18" y="201" font-size="11" fill="#888">5</text><line x1="70" y1="198" x2="320" y2="198" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="195" y="193" font-size="11.5" text-anchor="middle" fill="#333">话权释放（Floor Release）</text></svg><div class="note">消息名按 TS 24.380 话权控制机制绘制；具体字段发布前对解析全文核对。</div></div>
+<div class="ws"><b>报文视图</b><table><tr><th>通道</th><th>消息</th><th>含义</th></tr><tr><td>话权控制</td><td>Floor Request</td><td>申请一支话筒</td></tr><tr><td>话权控制</td><td>Floor Granted</td><td>拿到话权，可发言</td></tr><tr class="emg-row"><td>话权控制</td><td>Floor Deny/Queue</td><td>被占用，拒绝或排队</td></tr><tr><td>话权控制</td><td>Floor Release</td><td>松开 PTT，交回话筒</td></tr></table><div class="note">本集无实测抓包，表格为规范机制示意，不冒充 Wireshark 实测。</div></div>
+<script>
+var cap=document.getElementById('cap'),ev=document.getElementById('ev'),srvT=document.getElementById('srvT'),arcs=document.getElementById('arcs');
+var NS='http://www.w3.org/2000/svg',step=0,timers=[];
+var steps=[
+ {cap:'① A 按下 PTT 申请话权——不是直接开说，先向服务器要「一支话筒」。',ev:'规范依据：话权（floor）由服务器仲裁，TS 24.380 定义话权控制流程。',srv:'收到话权申请',arc:1},
+ {cap:'② 服务器把话权授予 A，A 的声音被转发给全组，B/C 只能听。',ev:'同一时刻只有一个发言者，其余终端处于收听状态。',srv:'话权授予 A',arc:2},
+ {cap:'③ B 也按 PTT：话权被占用，B 被拒绝或排队，声音出不去。',ev:'被拒不是故障，是仲裁结果；紧急档位可抢占（见第2集）。',srv:'B 申请被拒/排队',arc:2},
+ {cap:'④ A 松开 PTT 释放话权，服务器收回话筒，下一个申请者才能拿到。',ev:'释放后话权回到空闲，组呼不结束、只是换人说话。',srv:'话权空闲',arc:0}];
+function arc(n){
+ arcs.innerHTML='';
+ var paths=[[150,153,320,74],[320,74,500,153]];
+ for(var i=0;i<n;i++){var p=document.createElementNS(NS,'path');var a=paths[i];
+  p.setAttribute('d','M'+a[0]+' '+a[1]+' Q'+((a[0]+a[2])/2)+' 60 '+a[2]+' '+a[3]);
+  p.setAttribute('fill','none');p.setAttribute('stroke','#ff5252');p.setAttribute('stroke-width','3');
+  p.setAttribute('stroke-dasharray','6 6');arcs.appendChild(p);}}
+function show(i){
+ step=i;var s=steps[i];
+ cap.innerHTML=steps.slice(0,i+1).map(function(x,j){return '<div class="'+(j<i?'done':'cur')+'">'+x.cap+'</div>';}).join('');
+ ev.innerHTML='<div>本集无抓包：依据 TS 24.380 已解析全文的话权控制机制。</div>'+steps.slice(0,i+1).map(function(x,j){return '<div style="'+(j<i?'opacity:.65':'font-weight:700')+'">'+x.ev+'</div>';}).join('');
+ srvT.textContent=s.srv;arc(s.arc);
+ for(var k=1;k<=4;k++)document.getElementById('s'+k).className='step'+(k<i+1?' done':k===i+1?' on':'');
+ document.getElementById('bell').style.display=i>=3?'':'none';
+ document.getElementById('c0').setAttribute('stroke',i>=0?'#ff5252':'#5b84c4');
+ document.getElementById('c1').setAttribute('stroke',i>=3?'#ff5252':'#5b84c4');}
+document.getElementById('next').addEventListener('click',function(){timers.forEach(clearTimeout);show(Math.min(step+1,3));});
+document.getElementById('reset').addEventListener('click',function(){timers.forEach(clearTimeout);step=-1;
+ cap.innerHTML='<div class="cur">三个人同时按 PTT，谁的声音能出去？点「自动播放」或「下一步」，完整过程会逐步留在这里。</div>';
+ ev.innerHTML='<div>本集无抓包：依据 TS 24.380 已解析全文的话权控制机制。</div>';
+ srvT.textContent='等待中';arc(0);
+ for(var k=1;k<=4;k++)document.getElementById('s'+k).className='step';
+ document.getElementById('bell').style.display='none';});
+document.getElementById('play').addEventListener('click',function(){
+ timers.forEach(clearTimeout);
+ [0,1,2,3].forEach(function(i){timers.push(setTimeout(function(){show(i);},i*3200));});});
+</script></body></html>

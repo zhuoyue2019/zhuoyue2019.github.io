@@ -111,6 +111,23 @@ python3 tools/regress.py --images 1.0.0 --client-image openmcx-client:1.0.0 --se
 python3 tools/regress.py --images 1.0.0 --client-image openmcx-client:1.0.0 --select smoke-mcdata
 ```
 
+## 互动演示试点（场景 + 信令 + 证据）
+
+三集试点，每集标注证据等级：实测依据或仅规范依据。
+
+### 第 1 集：紧急告警不是通话（实测依据）
+
+<iframe src="../demo-emergency-alert.html" width="100%" height="980" style="border:0" loading="lazy" title="紧急告警演示"></iframe>
+
+### 第 2 集：紧急也分两档（实测依据）
+
+<iframe src="../demo-emergency-priority.html" width="100%" height="980" style="border:0" loading="lazy" title="紧急分两档演示"></iframe>
+
+### 第 3 集：话权一次一人（仅规范依据）
+
+<iframe src="../demo-floor-control.html" width="100%" height="980" style="border:0" loading="lazy" title="话权控制演示"></iframe>
+
+
 ## 来源
 
 - GitHub 仓库：https://github.com/openMCS/openmcs-server
