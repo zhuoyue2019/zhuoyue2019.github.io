@@ -2,7 +2,7 @@
 
 <!-- 本页由 scripts/eli5_to_site.py 从本地学习页转换生成；改内容请改源页后重新转换 -->
 
-<div class="eli5" markdown>
+<div class="eli5 eli5-openmcs-spec-map" markdown>
 
 <div class="hero">
 <div class="kicker">MCX 学习 · 实验 × 规范 · ELI5 版</div>

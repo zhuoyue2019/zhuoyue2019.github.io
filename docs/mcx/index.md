@@ -52,6 +52,8 @@ MCX（Mission Critical Services，关键任务业务）是 3GPP 定义的一套�
 | [应急视角](emergency.md) | 应急指挥场景下的 MCX 能力映射（语音/视频/数据集群能力） | ✅ |
 | [跟踪动态](tracking.md) | 里程碑时间表、规范版本 Watchlist、待解问题、跟踪日志 | ✅ |
 | [OpenMCS 实测](openmcs-lab.md) | 开源 R19 MCX 服务端在 Codespaces 实测：冒烟场景全过、三个坑与适用边界 | ✅ |
+| [实测 × 规范对照](openmcs-spec-map.md) | OpenMCS 场景对应哪些条款、哪些没覆盖；24.380 与 24.581 话权定时器编号错位 | ✅ |
+| [6G 时代的 MCX](../6g/vol03.md) | TR 23.801-03（6G 架构研究 MCX 分册）21 个 KI 白话解读，[全文版](../6g/vol03-full.md) | ✅ |
 
 ## 关键词
 

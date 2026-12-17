@@ -91,6 +91,20 @@ nav:
   - 6G 追踪:
       - 总览: 6g/index.md
       - 三条路线之争: 6g/core-routes.md
+      - 三册精读:
+        - KI 全景地图: 6g/ki-map.md
+        - 分册 01 架构底座:
+          - 速读: 6g/vol01.md
+          - 全文: 6g/vol01-full.md
+        - 分册 02 能力开放与感知:
+          - 速读: 6g/vol02.md
+          - 全文: 6g/vol02-full.md
+        - 分册 03 MCX 专册:
+          - 速读: 6g/vol03.md
+          - 全文: 6g/vol03-full.md
+      - AI / Intent 研读笔记:
+        - 速读: 6g/ai-intent.md
+        - 全文: 6g/ai-intent-full.md
       - 跟踪动态: 6g/tracking.md
   - 应急政策:
       - 总览: emergency/index.md
