@@ -52,6 +52,7 @@ MCX（Mission Critical Services，关键任务业务）是 3GPP 定义的一套�
 | [架构详解](architecture.md) | 公共架构 TS 23.280 与三大业务架构（TS 23.379/23.281/23.282），以及 MCX over 5GS（TS 23.289） | ✅ |
 | [3GPP vs 中国对照](comparison.md) | B-TrunC 行标、铁路 5G-R 暂行规范、应急自组网 YJ/T 42 系列，与 3GPP MCX 的对照 | ✅ |
 | [应急视角](emergency.md) | 应急指挥场景下的 MCX 能力映射（语音/视频/数据集群能力） | ✅ |
+| [FRMCS 铁路专题](frmcs.md) | GSM-R 继任者 FRMCS：规范体系、频段、时间线与 MCX 的关系，证据分级标注 | ✅ |
 | [跟踪动态](tracking.md) | 里程碑时间表、规范版本 Watchlist、待解问题、跟踪日志 | ✅ |
 | [OpenMCS 实测](openmcs-lab.md) | 开源 R19 MCX 服务端在 Codespaces 实测：冒烟场景全过、三个坑与适用边界 | ✅ |
 | [实测 × 规范对照](openmcs-spec-map.md) | OpenMCS 场景对应哪些条款、哪些没覆盖；24.380 与 24.581 话权定时器编号错位 | ✅ |

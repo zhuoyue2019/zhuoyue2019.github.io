@@ -55,6 +55,7 @@ nav:
       - 3GPP vs 中国对照: mcx/comparison.md
       - 应急通信视角: mcx/emergency.md
       - MCX 跟踪动态: mcx/tracking.md
+      - FRMCS 铁路专题: mcx/frmcs.md
       - OpenMCS 实测:
         - 实测记录: mcx/openmcs-lab.md
         - 实测 × 规范对照: mcx/openmcs-spec-map.md
