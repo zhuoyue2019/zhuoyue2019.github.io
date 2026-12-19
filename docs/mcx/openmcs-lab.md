@@ -71,7 +71,7 @@ smoke-mcdata 的两个场景是 MCData SDS 与 outbound flow；后者主要验�
 
 **补救方法（仅在实验环境本地，不改仓库）。** 先拉取仓库 `tools/tutorial-compose.py` 里按摘要固定的 netshoot 镜像（自带 tcpdump），打成 `openmcx-dev:0.1` 标签。直接使用时 tcpdump 报 `Couldn't change to 'root' uid=0 gid=0: Operation not permitted`：场景给抓包容器 `--cap-drop ALL --cap-add NET_RAW`，而 `-Z root` 的用户切换需要 `CAP_SETUID/SETGID`。因此我在这个镜像里加了一个包装脚本，丢掉 `-Z` 参数后再调用 tcpdump。
 
-**重跑结果。** 同一台 Codespace、同一套 1.0.0 预置镜像，`tools/regress.py --select =mcvideo-emergency`：1 passed / 0 failed，26 项检查全部通过，其中 MV-EM-08 的 3 项 SIP 报文检查此前因没有抓包而无法执行，现在通过。抓包文件 263,834 字节、308 个报文。我读了抓包：紧急组呼的 INVITE 带 `Resource-Priority: mcpttp.15`，紧迫危险的 INVITE 带 `mcpttp.10`，紧急告警是 SIP MESSAGE，正文含 `alert-ind` 为 true 的 mcvideo-info 和 mcvideo-location-info 两个部分。
+**重跑结果。** 同一台 Codespace、同一套 1.0.0 预置镜像，`tools/regress.py --select =mcvideo-emergency`：1 passed / 0 failed，26 项检查全部通过，其中 MV-EM-08 的 3 项 SIP 报文检查此前因没有抓包而无法执行，现在通过。抓包文件 263,834 字节、308 个报文。我读了抓包：紧急组呼的 INVITE 带 `Resource-Priority: mcpttp.15`，紧迫危险的 INVITE 带 `mcpttp.10`，紧急告警是 SIP MESSAGE，正文含 `alert-ind` 为 true 的 mcvideo-info 和 mcvideo-location-info 两个部分。（2026-12-19 核原文注：RFC 8101 §3.2 数值越大优先级越高、.15 最高；TS 24.379 §6.3.3.1.19 取值来自服务配置、无固定映射，故实验室配置里紧急 .15 高于紧迫危险 .10，不可读作 .10 抢占 .15。）
 
 **这个结果该怎么读。** 它说明预置镜像路线下这个场景在功能层和 SIP 报文层都能通过，但抓包是靠我临时拼的镜像补出来的，不是官方镜像的产物。它仍然只是单系统冒烟，不涉及时延、互通和性能。首次 FAIL 的记录保留，不改写。
 

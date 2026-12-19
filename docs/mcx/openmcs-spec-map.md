@@ -95,7 +95,7 @@ RFC 5626 §4.2、§5.3.1（430 Flow Failed）、§6<br>
 §11.2.1.1 / §11.2.1.2 紧急告警发起与取消<br>
 24.581 §4.1.1.2 在网传输与接收控制（紧急用户的抢占式传输）；§6.3.4.4.7 收到带抢占优先级的 Transmission Media Request
 </td>
-<td>首次：23 项功能检查全过，抓包 0 字节，判 FAIL。<br>12-16 补抓包镜像重跑：26 项全过，抓包 263,834 字节，MV-EM-08 的 3 项报文检查通过。<br><span class="small">已读抓包：紧急组呼 INVITE 带 <code>Resource-Priority: mcpttp.15</code>，紧迫危险为 <code>mcpttp.10</code>，告警是 SIP MESSAGE，正文含 alert-ind 和位置信息体。</span></td>
+<td>首次：23 项功能检查全过，抓包 0 字节，判 FAIL。<br>12-16 补抓包镜像重跑：26 项全过，抓包 263,834 字节，MV-EM-08 的 3 项报文检查通过。<br><span class="small">已读抓包：紧急组呼 INVITE 带 <code>Resource-Priority: mcpttp.15</code>，紧迫危险为 <code>mcpttp.10</code>，告警是 SIP MESSAGE，正文含 alert-ind 和位置信息体。（2026-12-19 核原文注：RFC 8101 §3.2 数值越大优先级越高、.15 最高；TS 24.379 §6.3.3.1.19 取值来自服务配置、无固定映射，故实验室配置里紧急 .15 高于紧迫危险 .10，不可读作 .10 抢占 .15。）</span></td>
 <td><span class="pill">功能与报文均过</span><br><span class="small">抓包靠本地补的镜像产出，不是官方镜像的结果</span></td>
 </tr>
 </table>

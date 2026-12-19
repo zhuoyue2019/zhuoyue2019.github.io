@@ -24,8 +24,8 @@ button.emg{background:#c0392b}
 .ws .emg-row{background:rgba(255,82,82,.15)}
 .note{font-size:11px;opacity:.7;margin-top:6px}
 </style></head><body>
-<div class="title">试点第2集：紧急也分两档<span class="tag">实测依据（单次冒烟抓包）</span></div>
-<div class="cap" id="cap"><div class="cur">两个人都喊紧急，网络先保谁？点「自动播放」或「下一步」，完整过程会逐步留在这里。</div></div>
+<div class="title">试点第2集：紧急标记的档位怎么读<span class="tag">实测依据（单次冒烟抓包）</span></div>
+<div class="cap" id="cap"><div class="cur">抓包里出现 .15 和 .10 两档标记，哪个更高？点「自动播放」或「下一步」，完整过程会逐步留在这里。</div></div>
 <svg viewBox="0 0 640 250" role="img" aria-label="紧急告警场景">
 <rect width="640" height="250" fill="#0f1b2d"/><rect y="200" width="640" height="50" fill="#16283f"/>
 <g fill="#1d3552"><rect x="30" y="90" width="80" height="110"/><rect x="130" y="60" width="60" height="140"/><rect x="470" y="80" width="70" height="120"/></g>
@@ -48,14 +48,14 @@ button.emg{background:#c0392b}
 <div class="step" id="s1">① 紧急组呼发起（INVITE 通话）</div>
 <div class="step" id="s2">② INVITE 带优先级标记 mcpttp.15</div>
 <div class="step" id="s3">③ 紧迫危险呼叫带 mcpttp.10</div>
-<div class="step" id="s4">④ .10 抢占话权，.15 链路被踢掉</div></div>
+<div class="step" id="s4">④ 数值越大越高：.15 高于 .10</div></div>
 <div class="panel"><b>抓包证据（OpenMCS 实测，2026-12-16）</b>
 <div id="ev"><div>抓包 263,834 字节 / 308 个报文，mcvideo-emergency 重跑 26 项检查全过。</div></div></div>
 </div>
 <div class="row"><button id="play">▶ 自动播放</button><button id="next">下一步</button><button class="emg" id="reset">重置</button></div>
-<div style="font-size:12px;opacity:.75;margin-top:8px">边界：两档标记来自 MCVideo 紧急场景一次冒烟抓包；拥塞下真实抢占行为本集未实测。类比：急诊分诊牌——都紧急，也分红黄两档。</div>
+<div style="font-size:12px;opacity:.75;margin-top:8px">边界：两档标记来自 MCVideo 紧急场景一次冒烟抓包，是实验室配置取值。RFC 8101 §3.2：mcpttp.0 最低、mcpttp.15 最高，数值越大优先级越高；TS 24.379 §6.3.3.1.19：紧急/紧迫危险的取值从服务配置（TS 24.484）读取，规范不写死映射。Resource-Priority 是网络资源优先级，与话权抢占是两套机制，本集未实测抢占。</div>
 
-<div class="seq"><b>原标准协议交互流程</b><svg viewBox="0 0 640 260" style="background:#fff;border-radius:8px"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#7b5cd6"/></marker></defs><rect x="18.0" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="70.0" y="25" font-size="12" text-anchor="middle" fill="#333">队员A .15</text><line x1="70.0" y1="34" x2="70.0" y2="250" stroke="#bbb"/><rect x="184.66666666666666" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="236.66666666666666" y="25" font-size="12" text-anchor="middle" fill="#333">MCX 服务器</text><line x1="236.66666666666666" y1="34" x2="236.66666666666666" y2="250" stroke="#bbb"/><rect x="351.3333333333333" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="403.3333333333333" y="25" font-size="12" text-anchor="middle" fill="#333">组内</text><line x1="403.3333333333333" y1="34" x2="403.3333333333333" y2="250" stroke="#bbb"/><rect x="518.0" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="570.0" y="25" font-size="12" text-anchor="middle" fill="#333">队员B .10</text><line x1="570.0" y1="34" x2="570.0" y2="250" stroke="#bbb"/><text x="18" y="65" font-size="11" fill="#888">1</text><line x1="70.0" y1="62" x2="236.66666666666666" y2="62" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="153.33333333333331" y="57" font-size="11.5" text-anchor="middle" fill="#333">INVITE（mcpttp.15）</text><text x="18" y="99" font-size="11" fill="#888">2</text><line x1="236.66666666666666" y1="96" x2="403.3333333333333" y2="96" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="320.0" y="91" font-size="11.5" text-anchor="middle" fill="#333">组呼建立，A 发言</text><text x="18" y="133" font-size="11" fill="#888">3</text><line x1="570.0" y1="130" x2="236.66666666666666" y2="130" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="403.3333333333333" y="125" font-size="11.5" text-anchor="middle" fill="#333">INVITE（mcpttp.10）</text><text x="18" y="167" font-size="11" fill="#888">4</text><line x1="236.66666666666666" y1="164" x2="70.0" y2="164" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="153.33333333333331" y="159" font-size="11.5" text-anchor="middle" fill="#333">高档抢占，释放 A 链路</text><text x="18" y="201" font-size="11" fill="#888">5</text><line x1="236.66666666666666" y1="198" x2="403.3333333333333" y2="198" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="320.0" y="193" font-size="11.5" text-anchor="middle" fill="#333">组内改听 B</text></svg><div class="note">流程按 MCX 紧急业务规范机制绘制；条款出处发布前对 TS 24.281/24.379 解析全文核对。</div></div>
+<div class="seq"><b>原标准协议交互流程</b><svg viewBox="0 0 640 260" style="background:#fff;border-radius:8px"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#7b5cd6"/></marker></defs><rect x="18.0" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="70.0" y="25" font-size="12" text-anchor="middle" fill="#333">队员A .15</text><line x1="70.0" y1="34" x2="70.0" y2="250" stroke="#bbb"/><rect x="184.66666666666666" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="236.66666666666666" y="25" font-size="12" text-anchor="middle" fill="#333">MCX 服务器</text><line x1="236.66666666666666" y1="34" x2="236.66666666666666" y2="250" stroke="#bbb"/><rect x="351.3333333333333" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="403.3333333333333" y="25" font-size="12" text-anchor="middle" fill="#333">组内</text><line x1="403.3333333333333" y1="34" x2="403.3333333333333" y2="250" stroke="#bbb"/><rect x="518.0" y="8" width="104" height="26" rx="6" fill="#f3efff" stroke="#7b5cd6"/><text x="570.0" y="25" font-size="12" text-anchor="middle" fill="#333">队员B .10</text><line x1="570.0" y1="34" x2="570.0" y2="250" stroke="#bbb"/><text x="18" y="65" font-size="11" fill="#888">1</text><line x1="70.0" y1="62" x2="236.66666666666666" y2="62" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="153.33333333333331" y="57" font-size="11.5" text-anchor="middle" fill="#333">INVITE（mcpttp.15）</text><text x="18" y="99" font-size="11" fill="#888">2</text><line x1="236.66666666666666" y1="96" x2="403.3333333333333" y2="96" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="320.0" y="91" font-size="11.5" text-anchor="middle" fill="#333">组呼建立，A 发言</text><text x="18" y="133" font-size="11" fill="#888">3</text><line x1="570.0" y1="130" x2="236.66666666666666" y2="130" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="403.3333333333333" y="125" font-size="11.5" text-anchor="middle" fill="#333">INVITE（mcpttp.10）</text><text x="18" y="167" font-size="11" fill="#888">4</text><line x1="236.66666666666666" y1="164" x2="70.0" y2="164" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="153.33333333333331" y="159" font-size="11.5" text-anchor="middle" fill="#333">按配置数值比较资源优先级</text><text x="18" y="201" font-size="11" fill="#888">5</text><line x1="236.66666666666666" y1="198" x2="403.3333333333333" y2="198" stroke="#7b5cd6" stroke-width="1.6" marker-end="url(#ah)"/><text x="320.0" y="193" font-size="11.5" text-anchor="middle" fill="#333">话权由话权控制另行仲裁</text></svg><div class="note">2026-12-19 已核原文修正：RFC 8101 §3.2 数值越大优先级越高（.15 最高）；TS 24.379 §6.3.3.1.19 取值来自服务配置，无固定映射。</div></div>
 <div class="ws"><b>Wireshark 报文视图（按实测字段重构）</b>
 <table><tr><th>协议</th><th>报文</th><th>关键字段</th></tr><tr><td>SIP</td><td>INVITE</td><td>Resource-Priority: mcpttp.15</td></tr>
 <tr class="emg-row"><td>SIP</td><td>INVITE</td><td>Resource-Priority: mcpttp.10</td></tr>
@@ -66,9 +66,9 @@ var cap=document.getElementById('cap'),ev=document.getElementById('ev'),srvT=doc
 var NS='http://www.w3.org/2000/svg',step=0,timers=[];
 var steps=[
  {cap:'① 队员发起紧急组呼：这是通话，走 INVITE，和上一集的告警纸条不同。',ev:'抓包实测：紧急组呼是 <code>INVITE</code>。',srv:'收到紧急组呼',arc:1},
- {cap:'② INVITE 里带一个优先级标记，网络一看就知道这通话的档位。',ev:'标记实测：<span class="hl">Resource-Priority: mcpttp.15</span>。',srv:'识别优先级 .15',arc:1},
- {cap:'③ 另一人遇到迫在眉睫的危险，发起更高一档的呼叫。',ev:'抓包实测：紧迫危险 INVITE 带 <span class="hl">Resource-Priority: mcpttp.10</span>。',srv:'收到紧迫危险 .10',arc:2},
- {cap:'④ 高档抢占：.10 拿到话权，先前 .15 的通话链路被踢掉（画面左侧变灰打叉），先保最危险的人。',ev:'同一份抓包里 .15 与 .10 两档标记同时出现；抢占踢链路是规范机制示意，本集未实测踢链路过程。',srv:'.10 抢占，.15 被踢',arc:2}];
+ {cap:'② INVITE 里带优先级标记 mcpttp.15。按 RFC 8101，.15 是 mcpttp 命名空间的最高档。',ev:'标记实测：<span class="hl">Resource-Priority: mcpttp.15</span>（RFC 8101 §3.2：.0 最低、.15 最高）。',srv:'识别优先级 .15（最高）',arc:1},
+ {cap:'③ 紧迫危险呼叫在实验室配置里带 mcpttp.10，数值低于 .15。',ev:'抓包实测：紧迫危险 INVITE 带 <span class="hl">Resource-Priority: mcpttp.10</span>；取值来自服务配置（TS 24.379 §6.3.3.1.19），不是规范写死的映射。',srv:'收到紧迫危险 .10',arc:2},
+ {cap:'④ 所以不能说 .10 抢占 .15：这套实验室配置里紧急组呼的资源优先级反而更高。部署时必须核对配置，话权抢占是另一套机制。',ev:'同一份抓包里 .15 与 .10 两档标记同时出现；抢占行为本集未实测，不作断言。',srv:'.15 高于 .10',arc:2}];
 function arc(n){
  arcs.innerHTML='';
  var paths=[[150,153,320,74],[320,74,500,153]];
@@ -83,13 +83,13 @@ function show(i){
  srvT.textContent=s.srv;arc(s.arc);
  for(var k=1;k<=4;k++)document.getElementById('s'+k).className='step'+(k<i+1?' done':k===i+1?' on':'');
  document.getElementById('bell').style.display=i>=3?'':'none';
- document.getElementById('kick').style.display=i>=3?'':'none';
- document.getElementById('c0').setAttribute('opacity',i>=3?'0.35':'1');
+ document.getElementById('kick').style.display='none';
+ document.getElementById('c0').setAttribute('opacity','1');
  document.getElementById('c0').setAttribute('stroke',i>=0?'#ff5252':'#5b84c4');
  document.getElementById('c1').setAttribute('stroke',i>=3?'#ff5252':'#5b84c4');}
 document.getElementById('next').addEventListener('click',function(){timers.forEach(clearTimeout);show(Math.min(step+1,3));});
 document.getElementById('reset').addEventListener('click',function(){timers.forEach(clearTimeout);step=-1;
- cap.innerHTML='<div class="cur">两个人都喊紧急，网络先保谁？点「自动播放」或「下一步」，完整过程会逐步留在这里。</div>';
+ cap.innerHTML='<div class="cur">抓包里出现 .15 和 .10 两档标记，哪个更高？点「自动播放」或「下一步」，完整过程会逐步留在这里。</div>';
  ev.innerHTML='<div>抓包 263,834 字节 / 308 个报文，mcvideo-emergency 重跑 26 项检查全过。</div>';
  srvT.textContent='等待中';arc(0);
  for(var k=1;k<=4;k++)document.getElementById('s'+k).className='step';
