@@ -59,6 +59,7 @@ nav:
       - OpenMCS 实测:
         - 实测记录: mcx/openmcs-lab.md
         - 实测 × 规范对照: mcx/openmcs-spec-map.md
+        - 勘误与核验: mcx/errata.md
       - 标准深入理解:
         - MCX 标准深入理解总览: mcx/deep-dive/index.md
         - TS 22.280 MCCoRe 通用需求: mcx/deep-dive/22280.md
