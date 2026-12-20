@@ -45,7 +45,7 @@ CCS TSI 指南将 RMR 与 ETCS、ATO 并列，说明铁路移动通信与列车�
 
 ## 与 MCX 的关系
 
-证据支持的只有一层：FRMCS 在 3GPP 侧有业务需求（TS 22.289）与系统架构（TS 23.289）规范，且 TS 23.289 含 MC 服务接入 MBS 的能力。[E4][E5] FRMCS 是否直接复用 MCPTT 话权控制、组呼机制与 MCX 应用层协议，现有证据不足，待核——不能仅凭两条 TS 的存在断言"FRMCS 基于 MCX"。
+证据支持的只有一层：FRMCS 在 3GPP 侧有铁路业务需求规范 TS 22.289《Mobile Communication System for Railways》；TS 23.289《Mission Critical services over 5G System》是 MC 服务在 5GS 上的通用架构（铁路为其应用场景之一），不是铁路专属架构，两者不是需求—架构对应对，且 TS 23.289 含 MC 服务接入 MBS 的能力。[E4][E5] FRMCS 是否直接复用 MCPTT 话权控制、组呼机制与 MCX 应用层协议，现有证据不足，待核——不能仅凭两条 TS 的存在断言"FRMCS 基于 MCX"。
 
 ## 涉及规范与深入理解
 
