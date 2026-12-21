@@ -5,25 +5,25 @@
 
 ## 是什么，为什么替代 GSM-R
 
-FRMCS（Future Railway Mobile Communication System，未来铁路移动通信系统）由 UIC 设计，是 GSM-R 的继任者。[E1] FRMCS V1 已纳入 2023 年版 CCS TSI 附录 A。[E11] 在欧洲框架里，GSM-R 与 FRMCS 合称 RMR，预计并行运营至约 2035 年，GSM-R 自 2035 年起过时——这是预计口径，不是法定截止日。[E11] UIC 已发布 FRMCS 迁移技术指南及车载/RAN 迁移报告。[E13]
+FRMCS（Future Railway Mobile Communication System，未来铁路移动通信系统）由 UIC 主导用户/功能规范体系，相关承载标准由 3GPP/ETSI 等制定，是 GSM-R 的后续演进系统。[E1] FRMCS V1 相关规范被 2023 年版 CCS TSI 附录 A 引用/列入，具体条目、版本与适用条件以官方文本为准，列入附录不等于所有线路立即部署。[E11] 在欧洲框架里，GSM-R 与 FRMCS 合称 RMR，预计并行运营至 2035 年前后——2035 是规划参考，不是统一关停日，具体退网取决于监管与部署计划。[E11] UIC 已发布 FRMCS 迁移技术指南及车载/RAN 迁移报告。[E13]
 
 ## 规范体系：三方分工
 
 ### UIC：铁路系统规范
 
-UIC 规范体系包括 URS、FRS、TOBA FRS、SRS、FFFIS、FIS 等文件（缩写中文译名本站不擅自给出，以 UIC 原文为准）。[E3] 官网列 V2.1.0 系列，其中 FU-7100 为 v5.0.0，AT-7800/FU-7800 为 v2.1.0。[E3]
+UIC 规范体系包括 URS、FRS、TOBA FRS、SRS、FFFIS、FIS 等不同文档类别，各自层级与适用范围分别核验（缩写中文译名本站不擅自给出，以 UIC 原文为准）。[E3] 官网所列版本逐文档记录、不合并为统一系列：FU-7100 为 v5.0.0，AT-7800/FU-7800 为 v2.1.0。[E3]
 
 ### 3GPP：业务需求与系统架构
 
-TS 22.289 定义 FRMCS 业务需求。[E4] TS 23.289 含 MC 服务接入 MBS 的能力；ETSI 镜像见 Rel-19 V19.8.0（2026 年 10 月）[E5]，本站规范清单基线已到 Rel-20 v20.3.0，深入理解以 v20.3.0 为准。 两者与 UIC 铁路侧规范的逐项映射关系，待核。
+TS 22.289 规定铁路通信相关需求，其与 UIC FRMCS 业务需求的对应关系待核，不能直接等同。[E4] TS 23.289 是 MC over 5GS 通用架构（非铁路专属），涉及 MBS 等能力、功能范围待核；ETSI 转写 Rel-19 V19.8.0 [E5] 与本站基线 Rel-20 v20.3.0 分别标注来源与版本，不作同版比较。两者与 UIC 铁路侧规范的逐项映射关系，待核。
 
 ### 欧盟：CCS TSI 互操作性法规
 
-CCS TSI 是欧盟层面的互操作性技术规范（主管 ERA 与欧盟委员会，不是 ETSI）。(EU) 2023/1695 的应用指南将 RMR、ETCS、ATO 并列纳入同一框架。[E8] TOBA FRS 含面向 ETCS/ATO 的车载应用接口。[E8] CCS TSI 修订案 (EU) 2026/693 已于 2026 年 3 月 19 日颁布——CCS TSI 随修订案更新，2023/1695 不是现行唯一版本。[E13]
+CCS TSI 是欧盟层面的互操作性技术规范（ERA 提供技术建议与评估，欧盟委员会通过实施法规；ETSI 是标准组织，不是 TSI 立法机构）。(EU) 2023/1695 应用指南同时涉及 RMR 与 ETCS/ATO，但三者属不同功能层，不能并列等同。[E8] TOBA FRS 可能规定面向 ETCS/ATO 的车载应用接口需求，接口需求不等于 ETCS/ATO 已承载在 FRMCS 上。[E8] CCS TSI 修订案 (EU) 2026/693 于 2026 年 3 月 19 日颁布（颁布不等于生效，生效/适用日期以 EU 官方文本为准）——2023/1695 不是现行唯一版本。[E13]
 
 ## 频段
 
-欧洲 ECC (20)02 决定为 FRMCS 取得独立频段。[E7] UIC SRS v2.1.0 列出 RMR 900 MHz 与 1900 MHz 频段。[E7] 监管决定与规范引用是两类事实，具体频率范围、上下行配置与各国实施情况，待核。
+欧洲 ECC (20)02 决定涉及 FRMCS 相关频段的协调使用条件，不是独占频段分配，具体频段与各国实施待核。[E7] UIC SRS v2.1.0 列出 RMR 900 MHz 与 1900 MHz 频段。[E7] 监管决定与规范引用是两类事实，具体频率范围、上下行配置与各国实施情况，待核。
 
 ## 铁路应用：ETCS 与 ATO
 
@@ -40,12 +40,12 @@ CCS TSI 指南将 RMR 与 ETCS、ATO 并列，说明铁路移动通信与列车�
 | 2026-11-30 | 据 Rail Journal 报道，UIC 将 V3p 移交 ERA 评审，预计评审至 2027 年 6 月 [E9] | 二手报道 |
 | 2027 年 1 月至夏季 | MORANE-2 五条线野外试验 [E10][E12] | 计划（五条线见 UIC 公告，起止月份据报道） |
 | 2027 年 9 月 | 最终版 V3 计划发布 [E10] | 计划，据报道 |
-| 2028 年 | 计划纳入 2027 年版 CCS TSI 并生效，为首个可实施版本 [E10] | 计划，据报道 |
-| 约 2035 年 | GSM-R 与 FRMCS 预计并行至此，GSM-R 过时 [E11] | 预计 |
+| 2028 年 | 据计划/报道，V3 拟纳入后续 CCS TSI，2028 可能为首个可实施时间窗 [E10] | 计划，据报道，非法律承诺 |
+| 约 2035 年 | GSM-R 与 FRMCS 预计并行至此（规划参考，非统一关停日）[E11] | 预计 |
 
 ## 与 MCX 的关系
 
-证据支持的只有一层：FRMCS 在 3GPP 侧有铁路业务需求规范 TS 22.289《Mobile Communication System for Railways》；TS 23.289《Mission Critical services over 5G System》是 MC 服务在 5GS 上的通用架构（铁路为其应用场景之一），不是铁路专属架构，两者不是需求—架构对应对，且 TS 23.289 含 MC 服务接入 MBS 的能力。[E4][E5] FRMCS 是否直接复用 MCPTT 话权控制、组呼机制与 MCX 应用层协议，现有证据不足，待核——不能仅凭两条 TS 的存在断言"FRMCS 基于 MCX"。
+证据支持的只有一层：FRMCS 在 3GPP 侧有铁路业务需求规范 TS 22.289《Mobile Communication System for Railways》；TS 23.289《Mission Critical services over 5G System》是 MC 服务在 5GS 上的通用架构（铁路为其应用场景之一），不是铁路专属架构，两者不是需求—架构对应对，且 TS 23.289 含 MC 服务接入 MBS 的能力。[E4][E5] FRMCS 是否直接复用 MCPTT 话权控制、组呼机制与 MCX 应用层协议，现有证据不足，待核——既不能断言"FRMCS 基于 MCX"，也不能断言不基于。
 
 ## 涉及规范与深入理解
 
@@ -53,11 +53,11 @@ CCS TSI 指南将 RMR 与 ETCS、ATO 并列，说明铁路移动通信与列车�
 |---|---|---|
 | TS 22.289 | FRMCS 业务需求（Stage 1）[E4] | [TS 22.289 解读：火车上的 5G，靠什么保证不断线](deep-dive/22289.md) |
 | TS 23.289 | MCX over 5GS 架构（Stage 2），含 MC 服务接入 MBS [E5] | [TS 23.289 解读：关键业务搬进 5G，还要用上广播](deep-dive/23289.md) |
-| TR 23.790 | FRMCS 应用架构研究（Stage 2，Rel-15 最终版） | [TR 23.790 解读：铁路通信换代前的架构勘察](deep-dive/23790.md) |
+| TR 23.790 | FRMCS 应用架构研究（Stage 2，Release 与版本状态待核） | [TR 23.790 解读：铁路通信换代前的架构勘察](deep-dive/23790.md) |
 | UIC URS/FRS/SRS/TOBA FRS/FIS/FFFIS | 铁路侧系统规范 [E3] | 尚无深入理解，待补（需 UIC 原文） |
 | CCS TSI (EU) 2023/1695 及修订案 (EU) 2026/693 | 欧盟互操作性法规 [E8][E13] | 尚无深入理解，待补 |
 
-注：TR 22.819 是海事通信研究，与 FRMCS 无关，不列入本页。
+注：TR 22.819 按其正式标题与 Scope 判断与 FRMCS 无关，不列入本页。
 
 ## 待核清单
 
